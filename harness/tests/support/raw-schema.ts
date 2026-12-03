@@ -10,7 +10,7 @@ export function tinyRawSchema(): RawSchemaFiles {
           string_t: {}, integer_t: {}, long_t: {}, boolean_t: {}, json_t: {}, float_t: {},
           timestamp_t: { type: 'long_t' },
           ip_t: { type: 'string_t' },
-          username_t: { type: 'string_t' },
+          username_t: { type: 'string_t', observable: 4, caption: 'User Name' },
         },
       },
       attributes: {
@@ -25,6 +25,9 @@ export function tinyRawSchema(): RawSchemaFiles {
         type: { type: 'string_t' },
         cloud_region: { type: 'string_t' },
         unmapped: { type: 'object' },
+        user_agent: { type: 'string_t', observable: 16, caption: 'HTTP User-Agent' },
+        observables: { type: 'observable', is_array: true },
+        value: { type: 'string_t' },
         class_uid: { type: 'integer_t', sibling: 'class_name' },
         class_name: { type: 'string_t' },
         category_uid: { type: 'integer_t', sibling: 'category_name' },
@@ -80,8 +83,12 @@ export function tinyRawSchema(): RawSchemaFiles {
       metadata: { name: 'metadata', attributes: { version: { requirement: 'required' }, profiles: { requirement: 'optional' } } },
       endpoint: { name: 'endpoint', attributes: { ip: { requirement: 'recommended' }, hostname: { requirement: 'recommended' } }, constraints: { at_least_one: ['ip', 'hostname'] } },
       choice: { name: 'choice', attributes: { left: { requirement: 'optional' }, right: { requirement: 'optional' } }, constraints: { just_one: ['left', 'right'] } },
+      observable: {
+        name: 'observable',
+        attributes: { name: { requirement: 'required' }, type_id: { requirement: 'required', enum: { '0': { caption: 'Unknown' }, '99': { caption: 'Other' } } }, type: { requirement: 'optional' }, value: { requirement: 'optional' } },
+      },
       user: {
-        name: 'user', extends: '_entity',
+        name: 'user', extends: '_entity', observable: 21, caption: 'User',
         attributes: { type_id: { requirement: 'recommended', enum: { '4': { caption: 'Service' } } }, type: { requirement: 'optional' } },
         constraints: { at_least_one: ['name', 'uid', 'type_id'] },
       },

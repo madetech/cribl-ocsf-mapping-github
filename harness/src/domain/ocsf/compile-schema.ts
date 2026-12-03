@@ -135,6 +135,17 @@ export function compileSchema(files: RawSchemaFiles): OcsfSchema {
     objects.set(name, { name, attributes, constraints });
   }
 
+  const observableTypes: Record<string, string> = {};
+  const collectObservable = (definition: unknown): void => {
+    const { observable, caption } = asJson(definition);
+    if (typeof observable === 'number') observableTypes[String(observable)] = String(caption ?? '');
+  };
+  [...Object.values(rawTypes), ...Object.values(dictionaryAttributes), ...Object.values(files.objects)].forEach(collectObservable);
+  const observableTypeId = objects.get('observable')?.attributes.get('type_id');
+  if (observableTypeId) {
+    observableTypeId.enumValues = sortedEnum({ ...observableTypes, ...observableTypeId.enumValues });
+  }
+
   const eventsByName = new Map<string, RawDefinition>();
   for (const definition of Object.values(files.events) as RawDefinition[]) {
     if (definition.name) eventsByName.set(definition.name, definition);

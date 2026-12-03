@@ -64,3 +64,13 @@ test('class_uid and category_uid enums hold the class and its category', () => {
 test('an attribute a category defines itself is not tied to the profile that also includes it', () => {
   assert.equal(groupManagement?.attributes.get('users')?.profile, undefined);
 });
+
+test('the observable type_id enum is built from observable numbers on types, attributes and objects', () => {
+  assert.deepEqual(schema.objects.get('observable')?.attributes.get('type_id')?.enumValues, {
+    '0': 'Unknown',
+    '4': 'User Name',
+    '16': 'HTTP User-Agent',
+    '21': 'User',
+    '99': 'Other',
+  });
+});
