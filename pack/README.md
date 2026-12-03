@@ -11,7 +11,20 @@ This pack maps GitHub Enterprise audit log events to [OCSF](https://schema.ocsf.
 
 **Cribl configuration in Git (recommended for a private code base).** Copy this directory into your configuration repository as `groups/<worker group>/default/github-audit-ocsf/` (or `default/github-audit-ocsf/` for a single instance), commit, and deploy. Keep your changes in `local/` and in the overrides lookup (see [Change the mapping](#change-the-mapping)), so an upstream update is a clean merge.
 
-**Cribl UI.** Go to **Processing > Packs > Add Pack > Import from file** and select `github-audit-ocsf-<version>.crbl`.
+**Cribl UI.** Download `github-audit-ocsf-<version>.crbl` and `SHA256SUMS` from [GitHub Releases](https://github.com/madetech/cribl-ocsf-mapping-github/releases). Go to **Processing > Packs > Add Pack > Import from file** and select the `.crbl` file.
+
+### Check the release file before you install it
+
+Each release file is built and tested by the repository's `release` workflow, which signs a build provenance attestation for it.
+
+```sh
+sha256sum -c SHA256SUMS
+gh attestation verify github-audit-ocsf-<version>.crbl --repo madetech/cribl-ocsf-mapping-github
+```
+
+The second command proves the file came from the `release` workflow in that repository, and shows the commit and tag the workflow built it from.
+
+The build is reproducible: `npm run build:pack` in `harness/` at the release tag with Node.js 26 writes a file with the same SHA-256, on macOS or Linux.
 
 ## Send events to the pack
 

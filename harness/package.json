@@ -15,6 +15,7 @@
     "typecheck": "tsc --noEmit",
     "fetch-inputs": "node src/delivery/fetch-inputs.ts",
     "build:pack": "node src/delivery/build-pack.ts",
+    "release:check-tag": "node src/delivery/release-tag.ts",
     "verify": "node src/delivery/verify.ts",
     "check": "node src/delivery/check.ts"
   },

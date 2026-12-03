@@ -2,7 +2,7 @@
 
 This guide applies [madetech/clean-architecture](https://github.com/madetech/clean-architecture) and the relevant parts of [paulmorrishill/DecentWebArchitecture](https://github.com/paulmorrishill/DecentWebArchitecture) (`01`, `03`, `04`, `11`, `12`, `17`, `20`, `22`, `28`) to this repository. The parts of DecentWebArchitecture about an API, codegen, front end, mobile, tenancy and cloud infrastructure do not apply.
 
-Decisions behind this guide: [ADR 0001](adr/0001-harness-uses-layered-architecture.md) to [ADR 0006](adr/0006-ocsf-validator-in-harness.md).
+Decisions behind this guide: [ADR 0001](adr/0001-harness-uses-layered-architecture.md) to [ADR 0007](adr/0007-release-a-reproducible-crbl-with-provenance.md).
 
 ---
 
@@ -46,7 +46,7 @@ harness/
     domain/                             catalogue, lookup, OCSF schema compiler and validator, output diff, event synthesis
     use-cases/                          ValidateOcsfEvent, VerifySamples, SweepCatalogue, CheckPackStructure; ports.ts
     gateways/                           Cribl client and runner, file-system and cached-input sources
-    delivery/                           fetch-inputs, build-pack, verify, check
+    delivery/                           fetch-inputs, build-pack (with pack-archive), release-tag, verify, check
   tests/
     unit/  guards/  integration/  acceptance/  support/
   fixtures/expected/                    hand-written expected OCSF events

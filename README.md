@@ -10,7 +10,7 @@ A reusable, MIT-licensed [Cribl Stream](https://cribl.io/) pack that maps GitHub
 
 ## Use the pack
 
-Build the `.crbl` file:
+Download `github-audit-ocsf-<version>.crbl` from GitHub Releases, check it (see [`pack/README.md`](pack/README.md#check-the-release-file-before-you-install-it)), and import it. Or build it yourself. The build is reproducible: with Node.js 26, on macOS or Linux, the file has the same SHA-256 as the release file for the same tag.
 
 ```sh
 cd harness
@@ -48,6 +48,23 @@ The harness never re-implements the mapping. It compares the pack's output with 
 3. Run `npm run test:acceptance` and watch it fail.
 4. Change the lookup or the class pipeline until it passes.
 5. Walk [`PITFALLS.md`](PITFALLS.md).
+
+## Release
+
+1. Set `version` in `pack/package.json` to the new version, for example `0.2.0`, and merge to `main`.
+2. Tag the merged commit `v0.2.0` and push the tag.
+
+The `release` workflow starts on the tag. It does these steps in order:
+
+1. It stops when the tag is not `v` plus the version in `pack/package.json`.
+2. It runs `npm run check`.
+3. It builds the `.crbl` file and writes `SHA256SUMS`.
+4. It signs a build provenance attestation for the `.crbl` file.
+5. It creates the GitHub release with both files.
+
+See [ADR 0007](docs/adr/0007-release-a-reproducible-crbl-with-provenance.md).
+
+**WARNING:** GitHub stores artifact attestations only for public repositories, or for private repositories on GitHub Enterprise Cloud. In any other repository, the attestation step fails, and the workflow creates no release.
 
 ## Project rules
 

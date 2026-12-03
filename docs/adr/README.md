@@ -96,3 +96,4 @@ New rows go at the end.
 | [0004](0004-pack-structure.md) | The pack chains one entry pipeline to one pipeline per OCSF class | Accepted | 2026-12-03 |
 | [0005](0005-harness-runs-pack-through-cribl-preview.md) | The harness runs the pack through the Cribl preview API | Accepted | 2026-12-03 |
 | [0006](0006-ocsf-validator-in-harness.md) | The harness validates OCSF with its own validator built from the schema files | Accepted | 2026-12-03 |
+| [0007](0007-release-a-reproducible-crbl-with-provenance.md) | Release a reproducible `.crbl` file with build provenance | Accepted | 2026-12-03 |
