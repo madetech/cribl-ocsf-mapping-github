@@ -24,8 +24,8 @@ Do NOT use for: running the suites; reviewing a code diff; hunting latent behavi
 
 ## Where the tests live (ground truth for Phase 3)
 
-- **Acceptance (end to end):** `harness/tests/acceptance/` — Vitest. Each test sends sample GitHub audit events from `pack/data/samples/` through the **real** pack running in Cribl Stream (Docker), and compares the output to the expected OCSF fixture in `harness/fixtures/expected/` and to the OCSF schema. No faked Cribl responses. CI runs this suite.
-- **Harness unit:** `harness/tests/unit/` — Vitest. Use cases with in-memory fake gateways. No network, no Docker, no file system, no ambient clock.
+- **Acceptance (end to end):** `harness/tests/acceptance/` — `node:test`. Each test sends sample GitHub audit events from `pack/data/samples/` through the **real** pack running in Cribl Stream (Docker), and compares the output to the expected OCSF fixture in `harness/fixtures/expected/` and to the OCSF schema. No faked Cribl responses. CI runs this suite.
+- **Harness unit:** `harness/tests/unit/` — `node:test`. Use cases with in-memory fake gateways. No network, no Docker, no file system, no ambient clock.
 - **Harness integration:** `harness/tests/integration/` — each real gateway (Cribl API, file-system fixtures, OCSF schema loader) against the real resource.
 - **Front-end, mobile, permissions:** not applicable. Skip Phase 1b and every permission, IDOR and UI-state row.
 

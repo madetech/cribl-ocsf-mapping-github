@@ -26,6 +26,16 @@ Walk the relevant sections before opening a pull request, before claiming a task
 - [ ] No pack Code function reads the wall clock or `Math.random()`.
 - [ ] Every catch in a Code function reports. None returns the event unchanged and silent.
 
+## 2a. Cribl behaviour (measured on 4.21.0)
+
+- [ ] Every Eval value that contains `:`, `?`, `#`, `{`, `[` or starts with a quote is quoted, or is a `|-` literal block. A YAML parse error makes Cribl treat the pipeline as missing, and events pass the route unchanged with no error in the response.
+- [ ] No Eval expression uses `??`, a declaration (`const`, `let`) or a nested scope (an IIFE or an arrow function with a body). Cribl refuses to load the function. Use a ternary, or a Code function for iteration.
+- [ ] No computed lookup with a bare identifier: `map[n]` returns undefined. Use string keys and `map[String(n)]`.
+- [ ] Lookup function outputs are strings. Convert numeric columns with `Number()`.
+- [ ] A string pack variable holds a JavaScript-quoted value (`"'passthrough'"`). An unquoted value reads as undefined.
+- [ ] A preview run with no `__packId` on its output did not run the pack. An unknown pipeline id passes events through unchanged.
+- [ ] Cribl's `/health` answers before pack installs work. Wait until an inline preview succeeds.
+
 ## 3. Declared failures (harness)
 
 - [ ] Every failure a Use Case was written to produce is a value in that Use Case's own error type. None is an exception or a message string.
@@ -104,7 +114,7 @@ Walk the relevant sections before opening a pull request, before claiming a task
 
 | Situation | Sections |
 |---|---|
-| Any pack change | 1, 2, 7, 8 |
+| Any pack change | 1, 2, 2a, 7, 8 |
 | Any harness Use Case change | 3, 4, 5, 6 |
 | Any change adding or editing a test or fixture | 8, 9 |
 | Any reported measurement | 10 |

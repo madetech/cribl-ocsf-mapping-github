@@ -1,6 +1,6 @@
 # 0001 — The harness uses a layered architecture with one dependency direction
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-03
 - **Deciders:** project owner
 - **Tags:** harness, architecture

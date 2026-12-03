@@ -2,7 +2,7 @@
 
 This guide applies [madetech/clean-architecture](https://github.com/madetech/clean-architecture) and the relevant parts of [paulmorrishill/DecentWebArchitecture](https://github.com/paulmorrishill/DecentWebArchitecture) (`01`, `03`, `04`, `11`, `12`, `17`, `20`, `22`, `28`) to this repository. The parts of DecentWebArchitecture about an API, codegen, front end, mobile, tenancy and cloud infrastructure do not apply.
 
-WARNING: the repository layout in § 2 is a proposal. Confirm the pack layout against a pack exported from the Cribl Stream version the project targets, then record the result in an ADR.
+Decisions behind this guide: [ADR 0001](adr/0001-harness-uses-layered-architecture.md) to [ADR 0006](adr/0006-ocsf-validator-in-harness.md).
 
 ---
 
@@ -22,37 +22,34 @@ The oracle has two parts:
 
 ---
 
-## 2. Repository layout (proposed)
+## 2. Repository layout
+
+The pack layout matches a pack exported from Cribl Stream 4.21.0: `default/` is the pack's default layer, `data/lookups/` installs to `$CRIBL_HOME/data/packs/<pack>/lookups/`, and a sample file is a JSON array of events.
 
 ```
-pack/                         the Cribl pack (product)
-  package.json                pack metadata
-  README.md                   for Cribl users
+pack/                                   the Cribl pack (product)
+  package.json, README.md, LICENSE
   default/
+    vars.yml                            pack variables
+    samples.yml                         registers the sample files
     pipelines/
-      route.yml               routes: which GitHub `action` values reach which pipeline
-      <pipeline-id>/conf.yml  one pipeline per OCSF class
+      route.yml                         one route: github_audit_ocsf → github_audit_ocsf
+      github_audit_ocsf/conf.yml        entry pipeline: parse, detect, stage __gh, lookups, shared attributes, chains, finalise
+      github_audit_ocsf_<class>/conf.yml  one pipeline per OCSF class
   data/
-    lookups/                  action → class/activity lookup tables
-    samples/                  sample GitHub audit events
+    lookups/github_audit_ocsf_actions.csv            shipped mapping
+    lookups/github_audit_ocsf_actions_overrides.csv  SOC-owned, shipped with a header only
+    samples/                            synthetic GitHub audit events
 harness/
+  inputs.json                           pinned OCSF schema, GitHub catalogues, Cribl image digest
   src/
-    domain/                   GitHub audit event, OCSF event, expected mapping — no IO
-    use-cases/                one class per task, one `execute` method
-    gateways/                 real adapters: Cribl, file system, OCSF schema
-    delivery/                 CLI entrypoint + composition root
+    domain/                             catalogue, lookup, OCSF schema compiler and validator, output diff, event synthesis
+    use-cases/                          ValidateOcsfEvent, VerifySamples, SweepCatalogue, CheckPackStructure; ports.ts
+    gateways/                           Cribl client and runner, file-system and cached-input sources
+    delivery/                           fetch-inputs, build-pack, verify, check
   tests/
-    unit/                     use cases with in-memory fakes
-    integration/              each real gateway against the real resource
-    acceptance/               samples → real pack in Cribl → expected fixtures + schema
-    guards/                   structural guard tests
-    fakes/                    shared in-memory gateways
-  fixtures/expected/          hand-written expected OCSF events
-docs/
-  architecture-guide.md
-  adr/
-PITFALLS.md
-CLAUDE.md
+    unit/  guards/  integration/  acceptance/  support/
+  fixtures/expected/                    hand-written expected OCSF events
 ```
 
 ---
@@ -102,17 +99,18 @@ A Domain object models GitHub audit events, OCSF events and expected mappings wi
 
 A Gateway adapts one IO source for the Use Cases. A Gateway reads Domain objects and accepts Domain objects. A Gateway never returns a raw row, raw JSON or an HTTP response to a Use Case.
 
-Candidate Gateways, created only when a Use Case needs one:
+The ports live in `src/use-cases/ports.ts`:
 
-| Port | Real implementation | Fake |
+| Port | Real implementation | Fake in unit tests |
 |---|---|---|
-| `PipelineRunner` | Cribl Stream in Docker; runs events through a pack pipeline | in-memory map from input event to output events |
-| `SampleEventSource` | reads `pack/data/samples/` | in-memory list |
-| `ExpectedFixtureSource` | reads `harness/fixtures/expected/` | in-memory map |
-| `OcsfSchema` | loads the OCSF schema at the targeted version | in-memory class definitions |
-| `Clock` | system clock, read once in the delivery layer | fixed clock |
+| `PackRunner`, `PackInspector` | `CriblPackRunner` — Cribl REST API: install, `POST /api/v1/preview` with `pipelineId: "pack:github-audit-ocsf"`, list pipelines and routes, set variables ([ADR 0005](adr/0005-harness-runs-pack-through-cribl-preview.md)) | inline object literal |
+| `SampleSource` | `FileSystemSamples` — reads `pack/data/samples/` | inline list |
+| `ExpectedOutputSource` | `FileSystemExpectedOutputs` — reads `harness/fixtures/expected/` | inline list |
+| `SchemaSource` | `CachedSchemaSource` — compiles the pinned OCSF schema in `harness/.cache/` | `compileSchema(tinyRawSchema())` |
+| `CatalogueSource` | `CachedCatalogueSource` — the pinned GHEC and GHES 3.23 catalogues | inline list |
+| `MappingLookupSource` | `CsvMappingLookup` — both lookup CSVs | inline rows |
 
-UNKNOWN: the Cribl Stream interface that `PipelineRunner` uses (preview API, CLI, or a worker with a test source and destination). Decide on the first vertical slice and record the decision in an ADR.
+No use case reads the clock, so there is no `Clock` port.
 
 A Fake exposes the same interface as the real Gateway and enforces the same constraints. A Fake that accepts something the real Gateway refuses scopes every test that uses it, and the test must say so.
 
@@ -128,12 +126,14 @@ No `Date.now()`, `new Date()`, `Math.random()` or `process.env` reads in `domain
 
 ## 4. Testing estate
 
+Tests use the built-in Node.js test runner (`node:test`); Node 26 runs the TypeScript directly. `npm run check` runs every suite and fails when a suite runs fewer tests than expected.
+
 | Suite | Directory | What it proves | Doubles |
 |---|---|---|---|
-| Acceptance | `tests/acceptance/` | A sample GitHub event, sent through the **real** pack in Cribl, produces the expected OCSF event, and that event passes schema validation | none — no faked Cribl responses |
-| Unit | `tests/unit/` | Use Case behaviour, every branch, every declared error value | in-memory fakes; a mocking library only for external services, never for gateways |
-| Integration | `tests/integration/` | Each real Gateway against its real resource | none |
-| Guards | `tests/guards/` | Structural agreement: dependency direction; every route in `route.yml` has a pipeline; every sample has an expected fixture; every action in the lookup has a sample | none |
+| Acceptance | `tests/acceptance/` | Through the **real** pack in Cribl: every sample matches its hand-written OCSF fixture and validates; one synthetic event per catalogue action (1,163) maps to its lookup class and validates; the pack structure is as designed | none — no faked Cribl responses |
+| Unit | `tests/unit/` | Use Case behaviour, every branch, every declared error value; the OCSF compiler and validator | in-memory fakes; no mocking library |
+| Integration | `tests/integration/` | Each real Gateway against its real resource: pinned inputs, the real OCSF schema, Cribl's API | none |
+| Guards | `tests/guards/` | Dependency direction and no ambient clock, randomness or environment in `domain/` and `use-cases/` | none |
 
 ### 4.1 The loop
 

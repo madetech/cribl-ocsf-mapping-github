@@ -90,5 +90,9 @@ New rows go at the end.
 
 | # | Title | Status | Date |
 |---|-------|--------|------|
-| [0001](0001-harness-uses-layered-architecture.md) | The harness uses a layered architecture with one dependency direction | Proposed | 2026-12-03 |
-| [0002](0002-harness-tests-the-real-pack-against-an-independent-oracle.md) | The harness tests the real pack against an independent oracle | Proposed | 2026-12-03 |
+| [0001](0001-harness-uses-layered-architecture.md) | The harness uses a layered architecture with one dependency direction | Accepted | 2026-12-03 |
+| [0002](0002-harness-tests-the-real-pack-against-an-independent-oracle.md) | The harness tests the real pack against an independent oracle | Accepted | 2026-12-03 |
+| [0003](0003-ocsf-version-and-class-set.md) | The pack targets OCSF 1.10.0 with six IAM classes | Accepted | 2026-12-03 |
+| [0004](0004-pack-structure.md) | The pack chains one entry pipeline to one pipeline per OCSF class | Accepted | 2026-12-03 |
+| [0005](0005-harness-runs-pack-through-cribl-preview.md) | The harness runs the pack through the Cribl preview API | Accepted | 2026-12-03 |
+| [0006](0006-ocsf-validator-in-harness.md) | The harness validates OCSF with its own validator built from the schema files | Accepted | 2026-12-03 |

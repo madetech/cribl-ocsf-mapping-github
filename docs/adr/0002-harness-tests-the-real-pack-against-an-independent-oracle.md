@@ -1,6 +1,6 @@
 # 0002 — The harness tests the real pack against an independent oracle
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-03
 - **Deciders:** project owner
 - **Tags:** testing, pack, harness
@@ -31,9 +31,7 @@ Chosen: **Option A**, because it is the only option where the tests run the prod
 - **Bad:** acceptance tests need Docker and a Cribl Stream image; fixtures are written by hand.
 - **Neutral but worth knowing:** Option C stays useful only as a regression signal after a fixture exists, never as the oracle. Option B is open for a later ADR if Cribl offers a way to load TypeScript-built functions into a pack; it then needs its own independent oracle.
 
-UNKNOWN: which Cribl Stream interface runs a pipeline over sample events (preview API, CLI, or a worker with a test source and destination). Decide on the first vertical slice in a new ADR.
-
-UNKNOWN: which OCSF version the pack targets. Record it in a new ADR before the first fixture.
+Settled by [0005](0005-harness-runs-pack-through-cribl-preview.md) (the Cribl interface) and [0003](0003-ocsf-version-and-class-set.md) (the OCSF version).
 
 ## Links
 

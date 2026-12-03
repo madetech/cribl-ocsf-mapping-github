@@ -14,7 +14,9 @@
     "test:acceptance": "node --test --test-concurrency=1 \"tests/acceptance/**/*.test.ts\"",
     "typecheck": "tsc --noEmit",
     "fetch-inputs": "node src/delivery/fetch-inputs.ts",
-    "build:pack": "node src/delivery/build-pack.ts"
+    "build:pack": "node src/delivery/build-pack.ts",
+    "verify": "node src/delivery/verify.ts",
+    "check": "node src/delivery/check.ts"
   },
   "devDependencies": {
     "@types/node": "26.6.6",
