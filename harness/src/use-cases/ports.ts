@@ -3,3 +3,36 @@ import type { OcsfSchema } from '../domain/ocsf/schema.ts';
 export interface SchemaSource {
   load(): Promise<OcsfSchema>;
 }
+
+export interface PackRunResult {
+  events: Record<string, unknown>[];
+  errors: string[];
+}
+
+export interface PackRunner {
+  run(events: Record<string, unknown>[], variables?: Record<string, string>): Promise<PackRunResult>;
+}
+
+export interface PipelineFunctionSummary {
+  id: string;
+  final: boolean;
+  filter?: string;
+  processor?: string;
+}
+
+export interface PipelineSummary {
+  id: string;
+  functions: PipelineFunctionSummary[];
+}
+
+export interface RouteSummary {
+  id: string;
+  pipeline: string;
+  final: boolean;
+  filter: string;
+}
+
+export interface PackInspector {
+  pipelines(): Promise<PipelineSummary[]>;
+  routes(): Promise<RouteSummary[]>;
+}

@@ -18,5 +18,7 @@
       "sha256": "4d74e4d2d54ac8df1358df6e9998613dd2fb1b960ad919925b2c2f1dbb80cf5f",
       "file": "catalogue-ghes-3.23.json"
     }
-  ]
+  ],
+  "criblImage": "cribl/cribl@sha256:6b776484c8696dd82f27baceb66f3f3329e72d657370f719ce7cd93ec75f61f2",
+  "criblImageTag": "cribl/cribl:4.21.0"
 }
