@@ -3,3 +3,6 @@ dist/
 coverage/
 .env
 .claude/settings.local.json
+harness/.cache/
+harness/node_modules/
+.superpowers/
