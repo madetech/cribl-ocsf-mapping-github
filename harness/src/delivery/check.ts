@@ -9,8 +9,8 @@ interface Step {
 
 const steps: Step[] = [
   { name: 'typecheck', command: ['npx', 'tsc', '--noEmit'] },
-  { name: 'unit and guards', command: ['node', '--test', 'tests/unit/**/*.test.ts', 'tests/guards/**/*.test.ts'], minimumTests: 79 },
-  { name: 'integration', command: ['node', '--test', '--test-concurrency=1', 'tests/integration/**/*.test.ts'], minimumTests: 20 },
+  { name: 'unit and guards', command: ['node', '--test', 'tests/unit/**/*.test.ts', 'tests/guards/**/*.test.ts'], minimumTests: 86 },
+  { name: 'integration', command: ['node', '--test', '--test-concurrency=1', 'tests/integration/**/*.test.ts'], minimumTests: 24 },
   { name: 'acceptance', command: ['node', '--test', '--test-concurrency=1', 'tests/acceptance/**/*.test.ts'], minimumTests: 3 },
 ];
 
