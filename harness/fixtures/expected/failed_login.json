@@ -1,0 +1,68 @@
+{
+  "sample": "failed_login",
+  "expected": [
+    {
+      "class_uid": 3002,
+      "class_name": "Authentication",
+      "category_uid": 3,
+      "category_name": "Identity & Access Management",
+      "activity_id": 1,
+      "activity_name": "Logon",
+      "type_uid": 300201,
+      "type_name": "Authentication: Logon",
+      "severity_id": 1,
+      "severity": "Informational",
+      "status_id": 2,
+      "status": "Failure",
+      "time": 1764722000000,
+      "message": "user.failed_login by octo-member",
+      "metadata": {
+        "version": "1.10.0",
+        "product": {
+          "name": "GitHub Audit Log",
+          "vendor_name": "GitHub"
+        },
+        "profiles": [],
+        "log_name": "audit_log",
+        "event_code": "user.failed_login",
+        "uid": "doc-user-failed-login-0001",
+        "original_time": "1764722000000"
+      },
+      "actor": {
+        "user": {
+          "name": "octo-member",
+          "uid": "1002",
+          "type_id": 1,
+          "type": "User"
+        }
+      },
+      "src_endpoint": {
+        "ip": "198.51.100.7"
+      },
+      "http_request": {
+        "user_agent": "Mozilla/5.0 (example)"
+      },
+      "observables": [
+        {
+          "name": "actor.user.name",
+          "type_id": 4,
+          "type": "User Name",
+          "value": "octo-member"
+        },
+        {
+          "name": "src_endpoint.ip",
+          "type_id": 2,
+          "type": "IP Address",
+          "value": "198.51.100.7"
+        }
+      ],
+      "user": {
+        "name": "octo-member",
+        "uid": "1002"
+      },
+      "service": {
+        "name": "GitHub"
+      }
+    }
+  ]
+}

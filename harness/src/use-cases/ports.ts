@@ -1,4 +1,6 @@
+import type { CatalogueAction } from '../domain/catalogue.ts';
 import type { ExpectedOutput, Sample } from '../domain/expected-output.ts';
+import type { LookupRow } from '../domain/lookup.ts';
 import type { OcsfSchema } from '../domain/ocsf/schema.ts';
 
 export interface SchemaSource {
@@ -44,4 +46,12 @@ export interface SampleSource {
 
 export interface ExpectedOutputSource {
   list(): Promise<ExpectedOutput[]>;
+}
+
+export interface MappingLookupSource {
+  load(): Promise<{ rows: LookupRow[]; overrides: LookupRow[] }>;
+}
+
+export interface CatalogueSource {
+  load(): Promise<CatalogueAction[]>;
 }

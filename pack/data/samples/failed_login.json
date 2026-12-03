@@ -1,0 +1,16 @@
+[
+  {
+    "@timestamp": 1764722000000,
+    "_document_id": "doc-user-failed-login-0001",
+    "action": "user.failed_login",
+    "actor": "octo-member",
+    "actor_id": 1002,
+    "actor_ip": "198.51.100.7",
+    "actor_is_bot": false,
+    "created_at": 1764722000000,
+    "operation_type": "authentication",
+    "user": "octo-member",
+    "user_id": 1002,
+    "user_agent": "Mozilla/5.0 (example)"
+  }
+]

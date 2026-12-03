@@ -3,6 +3,11 @@ bot_actor:
   numEvents: 1
   size: 363
   description: Synthetic GitHub audit event for the github_audit_ocsf pipeline.
+failed_login:
+  sampleName: failed_login.json
+  numEvents: 1
+  size: 402
+  description: Synthetic GitHub audit event for the github_audit_ocsf pipeline.
 include_raw_data:
   sampleName: include_raw_data.json
   numEvents: 1
