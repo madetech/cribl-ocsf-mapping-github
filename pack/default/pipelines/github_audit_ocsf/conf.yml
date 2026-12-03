@@ -220,6 +220,36 @@ functions:
     description: Sets the attributes every class shares.
 
   - id: chain
+    filter: class_uid === 3002
+    conf:
+      processor: github_audit_ocsf_authentication
+    description: Authentication (3002).
+
+  - id: chain
+    filter: class_uid === 3005
+    conf:
+      processor: github_audit_ocsf_user_access
+    description: User Access Management (3005).
+
+  - id: chain
+    filter: class_uid === 3006
+    conf:
+      processor: github_audit_ocsf_group_management
+    description: Group Management (3006).
+
+  - id: chain
+    filter: class_uid === 3007
+    conf:
+      processor: github_audit_ocsf_user_management
+    description: User Management (3007).
+
+  - id: chain
+    filter: class_uid === 3008
+    conf:
+      processor: github_audit_ocsf_role_management
+    description: Role Management (3008).
+
+  - id: chain
     filter: class_uid === 3004
     conf:
       processor: github_audit_ocsf_entity_management

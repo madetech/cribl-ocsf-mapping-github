@@ -1,0 +1,57 @@
+output: default
+groups: {}
+asyncFuncTimeout: 1000
+functions:
+  - id: comment
+    conf:
+      comment: |-
+        OCSF Authentication (3002). GitHub SAML single sign-on responses and session revocations.
+
+        user: the actor, else the GitHub user field.
+        auth_protocol: SAML when the event has an issuer or the action ends in sso_response.
+        activity_id: from the lookup, else authentication 1 (Logon), other 99.
+
+  - id: code
+    conf:
+      code: |-
+        const g = __e.__gh;
+        const id = (value) => (value === undefined || value === null ? undefined : String(value));
+        const named = (name, uid, extra) => {
+          const o = Object.assign({ name: String(name) }, extra || {});
+          if (id(uid) !== undefined) o.uid = id(uid);
+          return o;
+        };
+        const consume = (...keys) => { __e.__gh_consumed = __e.__gh_consumed.concat(keys); };
+        const handToEntityManagement = () => { __e.class_uid = 3004; delete __e.activity_id; };
+
+        if (g.actor != null) {
+          __e.user = named(g.actor, g.actor_id);
+        } else if (g.user != null) {
+          __e.user = named(g.user, g.user_id);
+          consume('user', 'user_id');
+        } else {
+          handToEntityManagement();
+        }
+        if (__e.class_uid === 3002) {
+          __e.service = { name: 'GitHub' };
+          if (g.issuer != null || /\.sso_response$/.test(g.action)) {
+            __e.auth_protocol_id = 5;
+            __e.auth_protocol = 'SAML';
+          }
+        }
+      maxNumOfIterations: 5000
+    description: Sets the class attributes. Hands the event to Entity Management when a required attribute has no source.
+
+  - id: eval
+    filter: class_uid !== 3004
+    conf:
+      add:
+        - name: activity_id
+          value: |-
+            activity_id != null ? activity_id
+              : ({ authentication: 1 })[__gh.operation_type] || (__gh.operation_type != null ? 99 : 0)
+        - name: activity_name
+          value: |-
+            activity_id === 99 ? String(__gh.operation_type)
+              : ({ '0': 'Unknown', '1': 'Logon', '2': 'Logoff', '3': 'Authentication Ticket', '4': 'Service Ticket Request', '5': 'Service Ticket Renew', '6': 'Preauth', '7': 'Account Switch' })[String(activity_id)]
+    description: Sets the default activity from operation_type and the activity caption.

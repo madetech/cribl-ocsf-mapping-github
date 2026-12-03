@@ -1,0 +1,52 @@
+output: default
+groups: {}
+asyncFuncTimeout: 1000
+functions:
+  - id: comment
+    conf:
+      comment: |-
+        OCSF User Management (3007). Changes to a user account: SSH keys, emails, blocks.
+
+        user: the GitHub user field, else blocked_user, else the actor (self-service actions such as public_key.create).
+        activity_id: from the lookup, else create 1, modify 2, remove 3, other 99.
+
+  - id: code
+    conf:
+      code: |-
+        const g = __e.__gh;
+        const id = (value) => (value === undefined || value === null ? undefined : String(value));
+        const named = (name, uid, extra) => {
+          const o = Object.assign({ name: String(name) }, extra || {});
+          if (id(uid) !== undefined) o.uid = id(uid);
+          return o;
+        };
+        const consume = (...keys) => { __e.__gh_consumed = __e.__gh_consumed.concat(keys); };
+        const handToEntityManagement = () => { __e.class_uid = 3004; delete __e.activity_id; };
+
+        if (g.user != null) {
+          __e.user = named(g.user, g.user_id);
+          consume('user', 'user_id');
+        } else if (g.blocked_user != null) {
+          __e.user = named(g.blocked_user);
+          consume('blocked_user');
+        } else if (g.actor != null) {
+          __e.user = named(g.actor, g.actor_id);
+        } else {
+          handToEntityManagement();
+        }
+      maxNumOfIterations: 5000
+    description: Sets the class attributes. Hands the event to Entity Management when a required attribute has no source.
+
+  - id: eval
+    filter: class_uid !== 3004
+    conf:
+      add:
+        - name: activity_id
+          value: |-
+            activity_id != null ? activity_id
+              : ({ create: 1, modify: 2, remove: 3 })[__gh.operation_type] || (__gh.operation_type != null ? 99 : 0)
+        - name: activity_name
+          value: |-
+            activity_id === 99 ? String(__gh.operation_type)
+              : ({ '0': 'Unknown', '1': 'Create', '2': 'Update', '3': 'Delete', '4': 'Enable', '5': 'Disable', '6': 'Lock', '7': 'Unlock', '8': 'Password Change', '9': 'Password Reset', '10': 'Attach Policies', '11': 'Detach Policies', '12': 'Enable MFA Factors', '13': 'Disable MFA Factors', '14': 'Assign Privileges', '15': 'Remove Privileges', '16': 'Assign Roles', '17': 'Remove Roles', '18': 'Add Programmatic Credentials', '19': 'Remove Programmatic Credentials' })[String(activity_id)]
+    description: Sets the default activity from operation_type and the activity caption.

@@ -1,0 +1,17 @@
+[
+  {
+    "@timestamp": 1764721000003,
+    "_document_id": "doc-repo-add_member-0003",
+    "action": "repo.add_member",
+    "actor": "octo-admin",
+    "actor_id": 1001,
+    "created_at": 1764721000003,
+    "operation_type": "create",
+    "repo": "example-org/example-repo",
+    "repo_id": 701,
+    "user": "octo-member",
+    "user_id": 1002,
+    "permission": "write",
+    "visibility": "private"
+  }
+]

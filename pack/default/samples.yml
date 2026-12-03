@@ -18,10 +18,35 @@ non_github_passthrough:
   numEvents: 1
   size: 79
   description: Synthetic GitHub audit event for the github_audit_ocsf pipeline.
+org_remove_member:
+  sampleName: org_remove_member.json
+  numEvents: 1
+  size: 336
+  description: Synthetic GitHub audit event for the github_audit_ocsf pipeline.
+org_update_member:
+  sampleName: org_update_member.json
+  numEvents: 1
+  size: 393
+  description: Synthetic GitHub audit event for the github_audit_ocsf pipeline.
+organization_role_create:
+  sampleName: organization_role_create.json
+  numEvents: 1
+  size: 475
+  description: Synthetic GitHub audit event for the github_audit_ocsf pipeline.
+public_key_create:
+  sampleName: public_key_create.json
+  numEvents: 1
+  size: 346
+  description: Synthetic GitHub audit event for the github_audit_ocsf pipeline.
 raw_json_unparsed:
   sampleName: raw_json_unparsed.json
   numEvents: 1
   size: 374
+  description: Synthetic GitHub audit event for the github_audit_ocsf pipeline.
+repo_add_member:
+  sampleName: repo_add_member.json
+  numEvents: 1
+  size: 403
   description: Synthetic GitHub audit event for the github_audit_ocsf pipeline.
 repo_create:
   sampleName: repo_create.json
@@ -32,6 +57,26 @@ repo_destroy_no_ip:
   sampleName: repo_destroy_no_ip.json
   numEvents: 1
   size: 391
+  description: Synthetic GitHub audit event for the github_audit_ocsf pipeline.
+revoke_sso_session:
+  sampleName: revoke_sso_session.json
+  numEvents: 1
+  size: 328
+  description: Synthetic GitHub audit event for the github_audit_ocsf pipeline.
+sso_response:
+  sampleName: sso_response.json
+  numEvents: 1
+  size: 405
+  description: Synthetic GitHub audit event for the github_audit_ocsf pipeline.
+team_add_member:
+  sampleName: team_add_member.json
+  numEvents: 1
+  size: 399
+  description: Synthetic GitHub audit event for the github_audit_ocsf pipeline.
+team_add_member_no_team:
+  sampleName: team_add_member_no_team.json
+  numEvents: 1
+  size: 332
   description: Synthetic GitHub audit event for the github_audit_ocsf pipeline.
 unknown_category:
   sampleName: unknown_category.json

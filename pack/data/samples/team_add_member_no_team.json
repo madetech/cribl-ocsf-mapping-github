@@ -1,0 +1,15 @@
+[
+  {
+    "@timestamp": 1764721000006,
+    "_document_id": "doc-team-add_member-0006",
+    "action": "team.add_member",
+    "actor": "octo-admin",
+    "actor_id": 1001,
+    "created_at": 1764721000006,
+    "operation_type": "create",
+    "org": "example-org",
+    "org_id": 601,
+    "user": "octo-member",
+    "user_id": 1002
+  }
+]

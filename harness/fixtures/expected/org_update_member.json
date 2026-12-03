@@ -1,0 +1,64 @@
+{
+  "sample": "org_update_member",
+  "expected": [
+    {
+      "class_uid": 3005,
+      "class_name": "User Access Management",
+      "category_uid": 3,
+      "category_name": "Identity & Access Management",
+      "activity_id": 3,
+      "activity_name": "Assign Role",
+      "type_uid": 300503,
+      "type_name": "User Access Management: Assign Role",
+      "severity_id": 1,
+      "severity": "Informational",
+      "status_id": 1,
+      "status": "Success",
+      "time": 1764721000004,
+      "message": "org.update_member by octo-admin",
+      "metadata": {
+        "version": "1.10.0",
+        "product": {
+          "name": "GitHub Audit Log",
+          "vendor_name": "GitHub"
+        },
+        "profiles": [],
+        "log_name": "audit_log",
+        "event_code": "org.update_member",
+        "uid": "doc-org-update_member-0004",
+        "original_time": "1764721000004"
+      },
+      "actor": {
+        "user": {
+          "name": "octo-admin",
+          "uid": "1001"
+        }
+      },
+      "observables": [
+        {
+          "name": "actor.user.name",
+          "type_id": 4,
+          "type": "User Name",
+          "value": "octo-admin"
+        }
+      ],
+      "user": {
+        "name": "octo-member",
+        "uid": "1002"
+      },
+      "iam_role": {
+        "name": "admin"
+      },
+      "resources": [
+        {
+          "name": "example-org",
+          "uid": "601",
+          "type": "Organization"
+        }
+      ],
+      "unmapped": {
+        "old_permission": "read"
+      }
+    }
+  ]
+}

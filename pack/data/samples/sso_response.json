@@ -1,0 +1,15 @@
+[
+  {
+    "@timestamp": 1764721000001,
+    "_document_id": "doc-business-sso_response-0001",
+    "action": "business.sso_response",
+    "actor": "octo-admin",
+    "actor_id": 1001,
+    "created_at": 1764721000001,
+    "operation_type": "authentication",
+    "business": "example-enterprise",
+    "business_id": 501,
+    "issuer": "https://idp.example.com/saml",
+    "name": "octo-admin@example.com"
+  }
+]

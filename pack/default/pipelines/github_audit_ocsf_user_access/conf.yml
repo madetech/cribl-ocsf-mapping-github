@@ -1,0 +1,76 @@
+output: default
+groups: {}
+asyncFuncTimeout: 1000
+functions:
+  - id: comment
+    conf:
+      comment: |-
+        OCSF User Access Management (3005). Grants and removals of a user's access to a repository, organization or enterprise.
+
+        user: the GitHub user field, else blocked_user, else the actor.
+        resources: the repository, else the organization, else the enterprise.
+        iam_role: for Assign Role and Remove Role, the role name field, else permission. privileges: otherwise, permission.
+        activity_id: from the lookup, else create 1 (Assign Privileges), remove 2 (Revoke Privileges), other 99.
+
+  - id: code
+    conf:
+      code: |-
+        const g = __e.__gh;
+        const id = (value) => (value === undefined || value === null ? undefined : String(value));
+        const named = (name, uid, extra) => {
+          const o = Object.assign({ name: String(name) }, extra || {});
+          if (id(uid) !== undefined) o.uid = id(uid);
+          return o;
+        };
+        const consume = (...keys) => { __e.__gh_consumed = __e.__gh_consumed.concat(keys); };
+        const handToEntityManagement = () => { __e.class_uid = 3004; delete __e.activity_id; };
+
+        if (g.user != null) {
+          __e.user = named(g.user, g.user_id);
+          consume('user', 'user_id');
+        } else if (g.blocked_user != null) {
+          __e.user = named(g.blocked_user);
+          consume('blocked_user');
+        } else if (g.actor != null) {
+          __e.user = named(g.actor, g.actor_id);
+        } else {
+          handToEntityManagement();
+        }
+        if (__e.class_uid === 3005) {
+          if (g.repo != null || g.repository != null) {
+            __e.resources = [named(g.repo != null ? g.repo : g.repository, g.repo_id != null ? g.repo_id : g.repository_id, { type: 'Repository' })];
+            consume('repo', 'repository', 'repo_id', 'repository_id');
+          } else if (g.org != null) {
+            __e.resources = [named(g.org, g.org_id, { type: 'Organization' })];
+            consume('org', 'org_id');
+          } else if (g.business != null) {
+            __e.resources = [named(g.business, g.business_id, { type: 'Enterprise' })];
+            consume('business');
+          }
+          const roleName = g.organization_role_name != null ? g.organization_role_name : g.enterprise_role_name;
+          const roleId = g.organization_role_id != null ? g.organization_role_id : g.enterprise_role_id;
+          if (__e.activity_id === 3 || __e.activity_id === 4 || roleName != null) {
+            const name = roleName != null ? roleName : g.permission;
+            if (name != null) __e.iam_role = named(name, roleId);
+            consume('organization_role_name', 'enterprise_role_name', 'organization_role_id', 'enterprise_role_id', 'permission');
+          } else if (g.permission != null) {
+            __e.privileges = [String(g.permission)];
+            consume('permission');
+          }
+        }
+      maxNumOfIterations: 5000
+    description: Sets the class attributes. Hands the event to Entity Management when a required attribute has no source.
+
+  - id: eval
+    filter: class_uid !== 3004
+    conf:
+      add:
+        - name: activity_id
+          value: |-
+            activity_id != null ? activity_id
+              : ({ create: 1, remove: 2 })[__gh.operation_type] || (__gh.operation_type != null ? 99 : 0)
+        - name: activity_name
+          value: |-
+            activity_id === 99 ? String(__gh.operation_type)
+              : ({ '0': 'Unknown', '1': 'Assign Privileges', '2': 'Revoke Privileges', '3': 'Assign Role', '4': 'Remove Role' })[String(activity_id)]
+    description: Sets the default activity from operation_type and the activity caption.

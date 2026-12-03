@@ -1,5 +1,6 @@
 import { after, before, test } from 'node:test';
 import assert from 'node:assert/strict';
+import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { cacheDir, harnessRoot, readInputsManifest, repositoryRoot } from '../../src/delivery/inputs.ts';
 import { CachedSchemaSource } from '../../src/gateways/cached-schema-source.ts';
@@ -27,6 +28,7 @@ test('every sample, run through the real pack in Cribl, matches its hand-written
   );
 
   const response = await useCase.execute();
+  writeFileSync(join(cacheDir, 'samples-report.json'), JSON.stringify(response, null, 2));
 
   const failures = response.results.filter((r) => r.errors.length > 0);
   assert.deepEqual(failures, [], JSON.stringify(failures, null, 2));

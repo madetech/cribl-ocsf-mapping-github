@@ -1,0 +1,56 @@
+{
+  "sample": "org_remove_member",
+  "expected": [
+    {
+      "class_uid": 3006,
+      "class_name": "Group Management",
+      "category_uid": 3,
+      "category_name": "Identity & Access Management",
+      "activity_id": 4,
+      "activity_name": "Remove User",
+      "type_uid": 300604,
+      "type_name": "Group Management: Remove User",
+      "severity_id": 1,
+      "severity": "Informational",
+      "status_id": 1,
+      "status": "Success",
+      "time": 1764721000007,
+      "message": "org.remove_member by octo-admin",
+      "metadata": {
+        "version": "1.10.0",
+        "product": {
+          "name": "GitHub Audit Log",
+          "vendor_name": "GitHub"
+        },
+        "profiles": [],
+        "log_name": "audit_log",
+        "event_code": "org.remove_member",
+        "uid": "doc-org-remove_member-0007",
+        "original_time": "1764721000007"
+      },
+      "actor": {
+        "user": {
+          "name": "octo-admin",
+          "uid": "1001"
+        }
+      },
+      "observables": [
+        {
+          "name": "actor.user.name",
+          "type_id": 4,
+          "type": "User Name",
+          "value": "octo-admin"
+        }
+      ],
+      "group": {
+        "name": "example-org",
+        "uid": "601",
+        "type": "Organization"
+      },
+      "user": {
+        "name": "octo-member",
+        "uid": "1002"
+      }
+    }
+  ]
+}

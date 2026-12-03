@@ -1,0 +1,14 @@
+[
+  {
+    "@timestamp": 1764721000008,
+    "_document_id": "doc-public_key-create-0008",
+    "action": "public_key.create",
+    "actor": "octo-admin",
+    "actor_id": 1001,
+    "created_at": 1764721000008,
+    "operation_type": "create",
+    "fingerprint": "SHA256:examplefingerprint",
+    "title": "example laptop",
+    "read_only": false
+  }
+]

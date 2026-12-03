@@ -1,0 +1,64 @@
+output: default
+groups: {}
+asyncFuncTimeout: 1000
+functions:
+  - id: comment
+    conf:
+      comment: |-
+        OCSF Group Management (3006). Team, enterprise team, external group, organization and enterprise membership.
+
+        group: the team, else the enterprise team, else the external group, else the enterprise (business.* actions), else the organization.
+        user: the GitHub user field, when present.
+        activity_id: from the lookup, else create 6, modify 9, remove 5, other 99.
+
+  - id: code
+    conf:
+      code: |-
+        const g = __e.__gh;
+        const id = (value) => (value === undefined || value === null ? undefined : String(value));
+        const named = (name, uid, extra) => {
+          const o = Object.assign({ name: String(name) }, extra || {});
+          if (id(uid) !== undefined) o.uid = id(uid);
+          return o;
+        };
+        const consume = (...keys) => { __e.__gh_consumed = __e.__gh_consumed.concat(keys); };
+        const handToEntityManagement = () => { __e.class_uid = 3004; delete __e.activity_id; };
+
+        if (g.team != null) {
+          __e.group = named(g.team, undefined, { type: 'Team' });
+          consume('team');
+        } else if (g.enterprise_team != null) {
+          __e.group = named(g.enterprise_team, g.enterprise_team_id, { type: 'Enterprise Team' });
+          consume('enterprise_team', 'enterprise_team_id');
+        } else if (g.external_group != null) {
+          __e.group = named(g.external_group, g.external_group_id, { type: 'External Group' });
+          consume('external_group', 'external_group_id');
+        } else if (g.business != null && __e.__gh_category === 'business.*') {
+          __e.group = named(g.business, g.business_id, { type: 'Enterprise' });
+          consume('business');
+        } else if (g.org != null) {
+          __e.group = named(g.org, g.org_id, { type: 'Organization' });
+          consume('org', 'org_id');
+        } else {
+          handToEntityManagement();
+        }
+        if (__e.class_uid === 3006 && g.user != null) {
+          __e.user = named(g.user, g.user_id);
+          consume('user', 'user_id');
+        }
+      maxNumOfIterations: 5000
+    description: Sets the class attributes. Hands the event to Entity Management when a required attribute has no source.
+
+  - id: eval
+    filter: class_uid !== 3004
+    conf:
+      add:
+        - name: activity_id
+          value: |-
+            activity_id != null ? activity_id
+              : ({ create: 6, modify: 9, remove: 5 })[__gh.operation_type] || (__gh.operation_type != null ? 99 : 0)
+        - name: activity_name
+          value: |-
+            activity_id === 99 ? String(__gh.operation_type)
+              : ({ '0': 'Unknown', '1': 'Assign Privileges', '2': 'Revoke Privileges', '3': 'Add User', '4': 'Remove User', '5': 'Delete', '6': 'Create', '7': 'Add Subgroup', '8': 'Remove Subgroup', '9': 'Update', '10': 'Attach Policies', '11': 'Detach Policies', '12': 'Assign Roles', '13': 'Remove Roles' })[String(activity_id)]
+    description: Sets the default activity from operation_type and the activity caption.

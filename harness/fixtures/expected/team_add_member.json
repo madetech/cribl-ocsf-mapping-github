@@ -1,0 +1,60 @@
+{
+  "sample": "team_add_member",
+  "expected": [
+    {
+      "class_uid": 3006,
+      "class_name": "Group Management",
+      "category_uid": 3,
+      "category_name": "Identity & Access Management",
+      "activity_id": 3,
+      "activity_name": "Add User",
+      "type_uid": 300603,
+      "type_name": "Group Management: Add User",
+      "severity_id": 1,
+      "severity": "Informational",
+      "status_id": 1,
+      "status": "Success",
+      "time": 1764721000005,
+      "message": "team.add_member by octo-admin",
+      "metadata": {
+        "version": "1.10.0",
+        "product": {
+          "name": "GitHub Audit Log",
+          "vendor_name": "GitHub"
+        },
+        "profiles": [],
+        "log_name": "audit_log",
+        "event_code": "team.add_member",
+        "uid": "doc-team-add_member-0005",
+        "original_time": "1764721000005"
+      },
+      "actor": {
+        "user": {
+          "name": "octo-admin",
+          "uid": "1001"
+        }
+      },
+      "observables": [
+        {
+          "name": "actor.user.name",
+          "type_id": 4,
+          "type": "User Name",
+          "value": "octo-admin"
+        }
+      ],
+      "group": {
+        "name": "example-org/example-team",
+        "type": "Team"
+      },
+      "user": {
+        "name": "octo-member",
+        "uid": "1002"
+      },
+      "unmapped": {
+        "org": "example-org",
+        "org_id": 601,
+        "team_type": "closed"
+      }
+    }
+  ]
+}

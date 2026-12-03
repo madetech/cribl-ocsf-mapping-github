@@ -1,0 +1,64 @@
+{
+  "sample": "repo_add_member",
+  "expected": [
+    {
+      "class_uid": 3005,
+      "class_name": "User Access Management",
+      "category_uid": 3,
+      "category_name": "Identity & Access Management",
+      "activity_id": 1,
+      "activity_name": "Assign Privileges",
+      "type_uid": 300501,
+      "type_name": "User Access Management: Assign Privileges",
+      "severity_id": 1,
+      "severity": "Informational",
+      "status_id": 1,
+      "status": "Success",
+      "time": 1764721000003,
+      "message": "repo.add_member by octo-admin",
+      "metadata": {
+        "version": "1.10.0",
+        "product": {
+          "name": "GitHub Audit Log",
+          "vendor_name": "GitHub"
+        },
+        "profiles": [],
+        "log_name": "audit_log",
+        "event_code": "repo.add_member",
+        "uid": "doc-repo-add_member-0003",
+        "original_time": "1764721000003"
+      },
+      "actor": {
+        "user": {
+          "name": "octo-admin",
+          "uid": "1001"
+        }
+      },
+      "observables": [
+        {
+          "name": "actor.user.name",
+          "type_id": 4,
+          "type": "User Name",
+          "value": "octo-admin"
+        }
+      ],
+      "user": {
+        "name": "octo-member",
+        "uid": "1002"
+      },
+      "privileges": [
+        "write"
+      ],
+      "resources": [
+        {
+          "name": "example-org/example-repo",
+          "uid": "701",
+          "type": "Repository"
+        }
+      ],
+      "unmapped": {
+        "visibility": "private"
+      }
+    }
+  ]
+}

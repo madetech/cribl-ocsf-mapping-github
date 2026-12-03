@@ -1,0 +1,54 @@
+output: default
+groups: {}
+asyncFuncTimeout: 1000
+functions:
+  - id: comment
+    conf:
+      comment: |-
+        OCSF Role Management (3008). Custom organization and enterprise roles.
+
+        iam_role: name from the name field, else organization_role_name, else enterprise_role_name; uid from organization_role_id, else enterprise_role_id.
+        privileges: role_permissions.
+        activity_id: from the lookup, else create 1, modify 2, remove 3, other 99.
+
+  - id: code
+    conf:
+      code: |-
+        const g = __e.__gh;
+        const id = (value) => (value === undefined || value === null ? undefined : String(value));
+        const named = (name, uid, extra) => {
+          const o = Object.assign({ name: String(name) }, extra || {});
+          if (id(uid) !== undefined) o.uid = id(uid);
+          return o;
+        };
+        const consume = (...keys) => { __e.__gh_consumed = __e.__gh_consumed.concat(keys); };
+        const handToEntityManagement = () => { __e.class_uid = 3004; delete __e.activity_id; };
+
+        const roleName = g.name != null ? g.name : (g.organization_role_name != null ? g.organization_role_name : g.enterprise_role_name);
+        const roleId = g.organization_role_id != null ? g.organization_role_id : g.enterprise_role_id;
+        if (roleName != null || roleId != null) {
+          __e.iam_role = roleName != null ? named(roleName, roleId) : { uid: String(roleId) };
+          consume('name', 'organization_role_name', 'enterprise_role_name', 'organization_role_id', 'enterprise_role_id');
+          if (Array.isArray(g.role_permissions)) {
+            __e.privileges = g.role_permissions.map(String);
+            consume('role_permissions');
+          }
+        } else {
+          handToEntityManagement();
+        }
+      maxNumOfIterations: 5000
+    description: Sets the class attributes. Hands the event to Entity Management when a required attribute has no source.
+
+  - id: eval
+    filter: class_uid !== 3004
+    conf:
+      add:
+        - name: activity_id
+          value: |-
+            activity_id != null ? activity_id
+              : ({ create: 1, modify: 2, remove: 3 })[__gh.operation_type] || (__gh.operation_type != null ? 99 : 0)
+        - name: activity_name
+          value: |-
+            activity_id === 99 ? String(__gh.operation_type)
+              : ({ '0': 'Unknown', '1': 'Create', '2': 'Update', '3': 'Delete', '4': 'Assign Privileges', '5': 'Remove Privileges', '6': 'Assign Resources', '7': 'Remove Resources', '8': 'Attach Policies', '9': 'Detach Policies', '10': 'Add Programmatic Credentials', '11': 'Remove Programmatic Credentials' })[String(activity_id)]
+    description: Sets the default activity from operation_type and the activity caption.

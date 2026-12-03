@@ -1,0 +1,20 @@
+[
+  {
+    "@timestamp": 1764721000009,
+    "_document_id": "doc-organization_role-create-0009",
+    "action": "organization_role.create",
+    "actor": "octo-admin",
+    "actor_id": 1001,
+    "created_at": 1764721000009,
+    "operation_type": "create",
+    "org": "example-org",
+    "org_id": 601,
+    "name": "example-auditor",
+    "organization_role_id": 801,
+    "base_role": "read",
+    "role_permissions": [
+      "read_audit_logs",
+      "view_org_insights"
+    ]
+  }
+]

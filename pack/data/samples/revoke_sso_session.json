@@ -1,0 +1,13 @@
+[
+  {
+    "@timestamp": 1764721000002,
+    "_document_id": "doc-business-revoke_sso_session-0002",
+    "action": "business.revoke_sso_session",
+    "actor": "octo-admin",
+    "actor_id": 1001,
+    "created_at": 1764721000002,
+    "operation_type": "modify",
+    "business": "example-enterprise",
+    "name": "octo-member"
+  }
+]

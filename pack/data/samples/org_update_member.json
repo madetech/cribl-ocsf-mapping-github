@@ -1,0 +1,17 @@
+[
+  {
+    "@timestamp": 1764721000004,
+    "_document_id": "doc-org-update_member-0004",
+    "action": "org.update_member",
+    "actor": "octo-admin",
+    "actor_id": 1001,
+    "created_at": 1764721000004,
+    "operation_type": "modify",
+    "org": "example-org",
+    "org_id": 601,
+    "user": "octo-member",
+    "user_id": 1002,
+    "permission": "admin",
+    "old_permission": "read"
+  }
+]

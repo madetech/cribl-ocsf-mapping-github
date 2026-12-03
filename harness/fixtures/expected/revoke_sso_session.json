@@ -1,0 +1,58 @@
+{
+  "sample": "revoke_sso_session",
+  "expected": [
+    {
+      "class_uid": 3002,
+      "class_name": "Authentication",
+      "category_uid": 3,
+      "category_name": "Identity & Access Management",
+      "activity_id": 2,
+      "activity_name": "Logoff",
+      "type_uid": 300202,
+      "type_name": "Authentication: Logoff",
+      "severity_id": 1,
+      "severity": "Informational",
+      "status_id": 1,
+      "status": "Success",
+      "time": 1764721000002,
+      "message": "business.revoke_sso_session by octo-admin",
+      "metadata": {
+        "version": "1.10.0",
+        "product": {
+          "name": "GitHub Audit Log",
+          "vendor_name": "GitHub"
+        },
+        "profiles": [],
+        "log_name": "audit_log",
+        "event_code": "business.revoke_sso_session",
+        "uid": "doc-business-revoke_sso_session-0002",
+        "original_time": "1764721000002"
+      },
+      "actor": {
+        "user": {
+          "name": "octo-admin",
+          "uid": "1001"
+        }
+      },
+      "observables": [
+        {
+          "name": "actor.user.name",
+          "type_id": 4,
+          "type": "User Name",
+          "value": "octo-admin"
+        }
+      ],
+      "user": {
+        "name": "octo-admin",
+        "uid": "1001"
+      },
+      "service": {
+        "name": "GitHub"
+      },
+      "unmapped": {
+        "business": "example-enterprise",
+        "name": "octo-member"
+      }
+    }
+  ]
+}
