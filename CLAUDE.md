@@ -107,6 +107,7 @@ Any background job (subagent, shell command, workflow, Cribl container start) al
 ## Git
 
 - **Confirm before staging, committing, pushing, opening a PR, or merging.** One approval covers one action.
+  - Standing permission (owner, 2026-12-03, for the GitHub audit OCSF pack delivery): "Yes, commit locally per step". Covers local commits only. No push, no pull request, no merge without asking.
 - Never rewrite someone else's history.
 - Commit per logical step, not one large diff.
 
