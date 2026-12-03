@@ -1,0 +1,62 @@
+output: default
+groups: {}
+asyncFuncTimeout: 1000
+functions:
+  - id: comment
+    conf:
+      comment: |-
+        OCSF Entity Management (3004). The fallback class for any GitHub action that changes or reads a GitHub object.
+
+        entity: the most specific GitHub object in the event, in this order: repository, team, organization, enterprise. When the lookup sets entity_type, entity.type is that value and entity.name comes from the GitHub name field. When the event names no object, entity.name is the action.
+        activity_id: from the lookup, else from operation_type (create 1, access 2, modify 3, remove 4, transfer 5, other 99).
+
+  - id: code
+    conf:
+      code: |-
+        const g = __e.__gh;
+        const id = (value) => (value === undefined || value === null ? undefined : String(value));
+        const category = __e.__gh_category.slice(0, -2);
+        let entity;
+        let consumed;
+        if (__e.__gh_entity_type) {
+          entity = { name: g.name != null ? String(g.name) : g.action, uid: id(g[category + '_id']), type: __e.__gh_entity_type, type_id: 99 };
+          consumed = ['name', category + '_id'];
+        } else if (g.repo != null || g.repository != null) {
+          entity = { name: String(g.repo != null ? g.repo : g.repository), uid: id(g.repo_id != null ? g.repo_id : g.repository_id), type: 'Repository', type_id: 99 };
+          consumed = ['repo', 'repository', 'repo_id', 'repository_id'];
+        } else if (g.team != null) {
+          entity = { name: String(g.team), type: 'Team', type_id: 99 };
+          consumed = ['team'];
+        } else if (g.org != null) {
+          entity = { name: String(g.org), uid: id(g.org_id), type: 'Organization', type_id: 4 };
+          consumed = ['org', 'org_id'];
+        } else if (g.business != null) {
+          entity = { name: String(g.business), uid: id(g.business_id), type: 'Enterprise', type_id: 99 };
+          consumed = ['business'];
+        } else {
+          entity = { name: g.action, type: 'GitHub Audit Action', type_id: 99 };
+          consumed = [];
+        }
+        if (entity.uid === undefined) delete entity.uid;
+        __e.entity = entity;
+        __e.__gh_consumed = __e.__gh_consumed.concat(consumed);
+      maxNumOfIterations: 5000
+    description: Sets entity from the most specific GitHub object.
+
+  - id: eval
+    conf:
+      add:
+        - name: activity_id
+          value: |-
+            activity_id != null ? activity_id
+              : ({ create: 1, access: 2, modify: 3, remove: 4, transfer: 5 })[__gh.operation_type] || (__gh.operation_type != null ? 99 : 0)
+    description: Sets the default activity.
+
+  - id: eval
+    conf:
+      add:
+        - name: activity_name
+          value: |-
+            activity_id === 99 ? String(__gh.operation_type)
+              : ({ 0: 'Unknown', 1: 'Create', 2: 'Read', 3: 'Update', 4: 'Delete', 5: 'Move', 6: 'Enroll', 7: 'Unenroll', 8: 'Enable', 9: 'Disable', 10: 'Activate', 11: 'Deactivate', 12: 'Suspend', 13: 'Resume' })[activity_id]
+    description: Sets the activity caption.

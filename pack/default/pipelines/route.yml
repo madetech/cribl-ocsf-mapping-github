@@ -1,0 +1,14 @@
+id: default
+groups: {}
+comments: []
+routes:
+  - id: github_audit_ocsf
+    name: github_audit_ocsf
+    final: true
+    disabled: false
+    pipeline: github_audit_ocsf
+    description: Sends every event to the github_audit_ocsf pipeline. The pipeline decides what is a GitHub audit event.
+    clones: []
+    enableOutputExpression: false
+    filter: "true"
+    output: default

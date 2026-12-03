@@ -13,7 +13,8 @@
     "test:integration": "node --test --test-concurrency=1 \"tests/integration/**/*.test.ts\"",
     "test:acceptance": "node --test --test-concurrency=1 \"tests/acceptance/**/*.test.ts\"",
     "typecheck": "tsc --noEmit",
-    "fetch-inputs": "node src/delivery/fetch-inputs.ts"
+    "fetch-inputs": "node src/delivery/fetch-inputs.ts",
+    "build:pack": "node src/delivery/build-pack.ts"
   },
   "devDependencies": {
     "@types/node": "26.6.6",

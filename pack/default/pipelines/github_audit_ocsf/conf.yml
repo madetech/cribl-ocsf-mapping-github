@@ -1,0 +1,256 @@
+output: default
+groups: {}
+asyncFuncTimeout: 1000
+functions:
+  - id: comment
+    conf:
+      comment: |-
+        Maps GitHub Enterprise audit log events to OCSF 1.10.0.
+
+        Input: a GitHub audit event, as parsed JSON fields or as a JSON string in _raw.
+        Output: one OCSF event. The class comes from the lookups github_audit_ocsf_actions_overrides.csv (owned by you) and github_audit_ocsf_actions.csv (owned by the pack). A class pipeline (github_audit_ocsf_<class>) sets the class attributes. GitHub fields with no OCSF attribute go into unmapped.
+
+        Variables: github_audit_ocsf_non_github_mode ('passthrough' or 'drop'), github_audit_ocsf_include_raw_data (true or false).
+        Cribl and source fields (host, source, sourcetype, index, _time, cribl_*) are not changed, except _time, which is set from the OCSF time.
+        See the pack README for placement, upgrade and extension notes.
+
+  - id: serde
+    filter: typeof action === 'undefined' && typeof _raw === 'string' && _raw.trim().startsWith('{')
+    conf:
+      mode: extract
+      type: json
+      srcField: _raw
+    description: Parses a GitHub event that is still a JSON string in _raw.
+
+  - id: eval
+    conf:
+      add:
+        - name: __ocsf_mapped
+          value: |-
+            typeof action === 'string'
+              && /^[a-z0-9_]+\.[a-z0-9_.]+$/.test(action)
+              && (__e['@timestamp'] != null || created_at != null)
+              && (actor != null || org != null || business != null)
+    description: Detects a GitHub audit event.
+
+  - id: drop
+    filter: "!__ocsf_mapped && C.vars.github_audit_ocsf_non_github_mode === 'drop'"
+    conf: {}
+    description: Drops a non-GitHub event when github_audit_ocsf_non_github_mode is 'drop'.
+
+  - id: eval
+    filter: "!__ocsf_mapped"
+    final: true
+    conf:
+      add:
+        - name: __ocsf_mapped
+          value: "false"
+    description: Passes a non-GitHub event through unchanged. Final stops this pipeline for that event.
+
+  - id: code
+    conf:
+      code: |-
+        const metadataFields = ['_raw', '_time', 'host', 'source', 'sourcetype', 'index'];
+        const gh = {};
+        for (const key of Object.keys(__e)) {
+          if (key.startsWith('__') || key.startsWith('cribl') || metadataFields.includes(key)) continue;
+          gh[key] = __e[key];
+          delete __e[key];
+        }
+        delete __e._raw;
+        __e.__gh = gh;
+        __e.__gh_category = gh.action.split('.')[0] + '.*';
+      maxNumOfIterations: 5000
+    description: Moves every GitHub field into the internal object __gh, so OCSF attributes never collide with GitHub field names. Removes _raw. Cribl and source fields stay.
+
+  - id: eval
+    filter: C.vars.github_audit_ocsf_include_raw_data === true
+    conf:
+      add:
+        - name: __gh_raw_data
+          value: JSON.stringify(__gh)
+    description: Keeps the original GitHub event for raw_data.
+
+  - id: lookup
+    conf:
+      file: github_audit_ocsf_actions_overrides.csv
+      matchMode: exact
+      reloadPeriodSec: 60
+      addToEvent: false
+      inFields:
+        - eventField: __gh.action
+          lookupField: key
+      outFields:
+        - lookupField: class_uid
+          eventField: __gh_class_uid
+        - lookupField: activity_id
+          eventField: __gh_activity_id
+        - lookupField: severity_id
+          eventField: __gh_severity_id
+        - lookupField: entity_type
+          eventField: __gh_entity_type
+    description: "Resolution 1 of 4: your override for the exact action."
+
+  - id: lookup
+    filter: "!__gh_class_uid"
+    conf:
+      file: github_audit_ocsf_actions_overrides.csv
+      matchMode: exact
+      reloadPeriodSec: 60
+      addToEvent: false
+      inFields:
+        - eventField: __gh_category
+          lookupField: key
+      outFields:
+        - lookupField: class_uid
+          eventField: __gh_class_uid
+        - lookupField: activity_id
+          eventField: __gh_activity_id
+        - lookupField: severity_id
+          eventField: __gh_severity_id
+        - lookupField: entity_type
+          eventField: __gh_entity_type
+    description: "Resolution 2 of 4: your override for the action category (for example repo.*)."
+
+  - id: lookup
+    filter: "!__gh_class_uid"
+    conf:
+      file: github_audit_ocsf_actions.csv
+      matchMode: exact
+      reloadPeriodSec: 60
+      addToEvent: false
+      inFields:
+        - eventField: __gh.action
+          lookupField: key
+      outFields:
+        - lookupField: class_uid
+          eventField: __gh_class_uid
+        - lookupField: activity_id
+          eventField: __gh_activity_id
+        - lookupField: severity_id
+          eventField: __gh_severity_id
+        - lookupField: entity_type
+          eventField: __gh_entity_type
+    description: "Resolution 3 of 4: the pack mapping for the exact action."
+
+  - id: lookup
+    filter: "!__gh_class_uid"
+    conf:
+      file: github_audit_ocsf_actions.csv
+      matchMode: exact
+      reloadPeriodSec: 60
+      addToEvent: false
+      inFields:
+        - eventField: __gh_category
+          lookupField: key
+      outFields:
+        - lookupField: class_uid
+          eventField: __gh_class_uid
+        - lookupField: activity_id
+          eventField: __gh_activity_id
+        - lookupField: severity_id
+          eventField: __gh_severity_id
+        - lookupField: entity_type
+          eventField: __gh_entity_type
+    description: "Resolution 4 of 4: the pack mapping for the action category. No match means Entity Management."
+
+  - id: eval
+    conf:
+      add:
+        - name: class_uid
+          value: Number(__gh_class_uid) || 3004
+        - name: category_uid
+          value: "3"
+        - name: activity_id
+          value: "__gh_activity_id ? Number(__gh_activity_id) : undefined"
+        - name: severity_id
+          value: "__gh_severity_id ? Number(__gh_severity_id) : 1"
+        - name: time
+          value: |-
+            __gh['@timestamp'] != null ? Number(__gh['@timestamp'])
+              : (/^\d+$/.test(String(__gh.created_at)) ? Number(__gh.created_at) : Date.parse(__gh.created_at))
+        - name: metadata
+          value: |-
+            ({
+              version: '1.10.0',
+              product: { name: 'GitHub Audit Log', vendor_name: 'GitHub' },
+              profiles: [],
+              log_name: 'audit_log',
+              event_code: __gh.action,
+              uid: __gh._document_id != null ? String(__gh._document_id) : undefined,
+              correlation_uid: __gh.request_id != null ? String(__gh.request_id) : undefined,
+              tenant_uid: __gh.business_id != null ? String(__gh.business_id) : undefined,
+              original_time: __gh.created_at != null ? String(__gh.created_at) : undefined
+            })
+        - name: actor
+          value: |-
+            __gh.actor == null ? undefined : ({
+              user: {
+                name: String(__gh.actor),
+                uid: __gh.actor_id != null ? String(__gh.actor_id) : undefined,
+                type_id: (__gh.actor_is_bot === true || __gh.actor_is_agent === true) ? 4 : (__gh.actor_is_bot === false ? 1 : undefined),
+                type: (__gh.actor_is_bot === true || __gh.actor_is_agent === true) ? 'Service' : (__gh.actor_is_bot === false ? 'User' : undefined)
+              },
+              app_uid: __gh.oauth_application_id != null ? String(__gh.oauth_application_id) : undefined
+            })
+        - name: src_endpoint
+          value: |-
+            __gh.actor_ip == null ? undefined : ({
+              ip: String(__gh.actor_ip),
+              location: __gh.actor_location && __gh.actor_location.country_code ? { country: String(__gh.actor_location.country_code) } : undefined
+            })
+        - name: http_request
+          value: "__gh.user_agent != null ? { user_agent: String(__gh.user_agent) } : undefined"
+        - name: status_id
+          value: "1"
+        - name: status
+          value: "'Success'"
+        - name: message
+          value: "__gh.actor != null ? `${__gh.action} by ${__gh.actor}` : __gh.action"
+        - name: observables
+          value: |-
+            [].concat(
+              __gh.actor != null ? [{ name: 'actor.user.name', type_id: 4, type: 'User Name', value: String(__gh.actor) }] : [],
+              __gh.actor_ip != null ? [{ name: 'src_endpoint.ip', type_id: 2, type: 'IP Address', value: String(__gh.actor_ip) }] : [])
+        - name: __gh_consumed
+          value: |-
+            ['action', 'actor', 'actor_id', 'actor_ip', 'actor_location', 'actor_is_bot', 'actor_is_agent',
+             '@timestamp', 'created_at', '_document_id', 'request_id', 'business_id', 'user_agent',
+             'operation_type', 'oauth_application_id']
+    description: Sets the attributes every class shares.
+
+  - id: chain
+    filter: class_uid === 3004
+    conf:
+      processor: github_audit_ocsf_entity_management
+    description: Entity Management (3004). Runs last, so a class pipeline that cannot fill its required attributes can hand the event to it.
+
+  - id: eval
+    conf:
+      add:
+        - name: class_name
+          value: "({ 3002: 'Authentication', 3004: 'Entity Management', 3005: 'User Access Management', 3006: 'Group Management', 3007: 'User Management', 3008: 'Role Management' })[class_uid]"
+        - name: category_name
+          value: "'Identity & Access Management'"
+        - name: type_uid
+          value: class_uid * 100 + activity_id
+        - name: type_name
+          value: "`${class_name}: ${activity_name}`"
+        - name: severity
+          value: "({ 0: 'Unknown', 1: 'Informational', 2: 'Low', 3: 'Medium', 4: 'High', 5: 'Critical', 6: 'Fatal', 99: 'Other' })[severity_id]"
+        - name: raw_data
+          value: __gh_raw_data
+        - name: _time
+          value: time / 1000
+    description: Sets the type, captions, unmapped, raw_data and _time.
+
+  - id: code
+    conf:
+      code: |-
+        const rest = {};
+        for (const key of Object.keys(__e.__gh)) {
+          if (!__e.__gh_consumed.includes(key)) rest[key] = __e.__gh[key];
+        }
+        if (Object.keys(rest).length > 0) __e.unmapped = rest;
+      maxNumOfIterations: 5000
+    description: Puts every GitHub field that no OCSF attribute holds into unmapped.

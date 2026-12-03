@@ -1,0 +1,8 @@
+github_audit_ocsf_non_github_mode:
+  type: string
+  value: "'passthrough'"
+  description: What the pack does with an event that is not a GitHub audit event. 'passthrough' leaves it unchanged and sets __ocsf_mapped to false. 'drop' drops it.
+github_audit_ocsf_include_raw_data:
+  type: boolean
+  value: "false"
+  description: When true, the original GitHub event, serialised as JSON, is written to the OCSF raw_data attribute.
