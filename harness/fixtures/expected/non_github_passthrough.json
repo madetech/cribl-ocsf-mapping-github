@@ -1,0 +1,8 @@
+{
+  "sample": "non_github_passthrough",
+  "expected": [
+    {
+      "message": "an unrelated log line"
+    }
+  ]
+}

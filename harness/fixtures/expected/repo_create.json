@@ -1,0 +1,79 @@
+{
+  "sample": "repo_create",
+  "expected": [
+    {
+      "class_uid": 3004,
+      "class_name": "Entity Management",
+      "category_uid": 3,
+      "category_name": "Identity & Access Management",
+      "activity_id": 1,
+      "activity_name": "Create",
+      "type_uid": 300401,
+      "type_name": "Entity Management: Create",
+      "severity_id": 1,
+      "severity": "Informational",
+      "status_id": 1,
+      "status": "Success",
+      "time": 1764720000000,
+      "message": "repo.create by octo-admin",
+      "metadata": {
+        "version": "1.10.0",
+        "product": {
+          "name": "GitHub Audit Log",
+          "vendor_name": "GitHub"
+        },
+        "profiles": [],
+        "log_name": "audit_log",
+        "event_code": "repo.create",
+        "uid": "doc-repo-create-0001",
+        "correlation_uid": "req-0001",
+        "tenant_uid": "501",
+        "original_time": "1764720000000"
+      },
+      "actor": {
+        "user": {
+          "name": "octo-admin",
+          "uid": "1001",
+          "type_id": 1,
+          "type": "User"
+        }
+      },
+      "src_endpoint": {
+        "ip": "203.0.113.10",
+        "location": {
+          "country": "GB"
+        }
+      },
+      "http_request": {
+        "user_agent": "Mozilla/5.0 (example)"
+      },
+      "observables": [
+        {
+          "name": "actor.user.name",
+          "type_id": 4,
+          "type": "User Name",
+          "value": "octo-admin"
+        },
+        {
+          "name": "src_endpoint.ip",
+          "type_id": 2,
+          "type": "IP Address",
+          "value": "203.0.113.10"
+        }
+      ],
+      "entity": {
+        "name": "example-org/example-repo",
+        "uid": "701",
+        "type": "Repository",
+        "type_id": 99
+      },
+      "unmapped": {
+        "business": "example-enterprise",
+        "org": "example-org",
+        "org_id": 601,
+        "public_repo": false,
+        "visibility": "private"
+      }
+    }
+  ]
+}

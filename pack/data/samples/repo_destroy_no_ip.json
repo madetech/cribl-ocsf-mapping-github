@@ -1,0 +1,17 @@
+[
+  {
+    "@timestamp": 1764720000001,
+    "_document_id": "doc-repo-destroy-0002",
+    "action": "repo.destroy",
+    "actor": "octo-admin",
+    "actor_id": 1001,
+    "actor_is_bot": false,
+    "created_at": 1764720000001,
+    "operation_type": "remove",
+    "org": "example-org",
+    "org_id": 601,
+    "repo": "example-org/old-repo",
+    "repo_id": 702,
+    "visibility": "internal"
+  }
+]

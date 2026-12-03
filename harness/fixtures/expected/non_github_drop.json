@@ -1,0 +1,7 @@
+{
+  "sample": "non_github_drop",
+  "variables": {
+    "github_audit_ocsf_non_github_mode": "'drop'"
+  },
+  "expected": []
+}

@@ -1,0 +1,7 @@
+[
+  {
+    "_raw": "{\"@timestamp\":1764720000003,\"_document_id\":\"doc-raw-0004\",\"action\":\"repo.access\",\"actor\":\"octo-member\",\"actor_id\":1002,\"created_at\":1764720000003,\"operation_type\":\"access\",\"repo\":\"example-org/example-repo\",\"repo_id\":701}",
+    "_time": 1764720000.003,
+    "source": "s3://example-bucket/2026/12/03/00/00/example.json.gz"
+  }
+]

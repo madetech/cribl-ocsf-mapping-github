@@ -1,0 +1,60 @@
+{
+  "sample": "repo_destroy_no_ip",
+  "expected": [
+    {
+      "class_uid": 3004,
+      "class_name": "Entity Management",
+      "category_uid": 3,
+      "category_name": "Identity & Access Management",
+      "activity_id": 4,
+      "activity_name": "Delete",
+      "type_uid": 300404,
+      "type_name": "Entity Management: Delete",
+      "severity_id": 1,
+      "severity": "Informational",
+      "status_id": 1,
+      "status": "Success",
+      "time": 1764720000001,
+      "message": "repo.destroy by octo-admin",
+      "metadata": {
+        "version": "1.10.0",
+        "product": {
+          "name": "GitHub Audit Log",
+          "vendor_name": "GitHub"
+        },
+        "profiles": [],
+        "log_name": "audit_log",
+        "event_code": "repo.destroy",
+        "uid": "doc-repo-destroy-0002",
+        "original_time": "1764720000001"
+      },
+      "actor": {
+        "user": {
+          "name": "octo-admin",
+          "uid": "1001",
+          "type_id": 1,
+          "type": "User"
+        }
+      },
+      "observables": [
+        {
+          "name": "actor.user.name",
+          "type_id": 4,
+          "type": "User Name",
+          "value": "octo-admin"
+        }
+      ],
+      "entity": {
+        "name": "example-org/old-repo",
+        "uid": "702",
+        "type": "Repository",
+        "type_id": 99
+      },
+      "unmapped": {
+        "org": "example-org",
+        "org_id": 601,
+        "visibility": "internal"
+      }
+    }
+  ]
+}

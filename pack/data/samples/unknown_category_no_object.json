@@ -1,0 +1,8 @@
+[
+  {
+    "@timestamp": 1764720000005,
+    "_document_id": "doc-new-0006",
+    "action": "newthing.enable",
+    "actor": "octo-admin"
+  }
+]

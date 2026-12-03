@@ -229,7 +229,7 @@ functions:
     conf:
       add:
         - name: class_name
-          value: "({ 3002: 'Authentication', 3004: 'Entity Management', 3005: 'User Access Management', 3006: 'Group Management', 3007: 'User Management', 3008: 'Role Management' })[class_uid]"
+          value: "({ '3002': 'Authentication', '3004': 'Entity Management', '3005': 'User Access Management', '3006': 'Group Management', '3007': 'User Management', '3008': 'Role Management' })[String(class_uid)]"
         - name: category_name
           value: "'Identity & Access Management'"
         - name: type_uid
@@ -237,7 +237,7 @@ functions:
         - name: type_name
           value: "`${class_name}: ${activity_name}`"
         - name: severity
-          value: "({ 0: 'Unknown', 1: 'Informational', 2: 'Low', 3: 'Medium', 4: 'High', 5: 'Critical', 6: 'Fatal', 99: 'Other' })[severity_id]"
+          value: "({ '0': 'Unknown', '1': 'Informational', '2': 'Low', '3': 'Medium', '4': 'High', '5': 'Critical', '6': 'Fatal', '99': 'Other' })[String(severity_id)]"
         - name: raw_data
           value: __gh_raw_data
         - name: _time

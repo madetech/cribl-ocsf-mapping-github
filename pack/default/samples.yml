@@ -1,0 +1,45 @@
+bot_actor:
+  sampleName: bot_actor.json
+  numEvents: 1
+  size: 363
+  description: Synthetic GitHub audit event for the github_audit_ocsf pipeline.
+include_raw_data:
+  sampleName: include_raw_data.json
+  numEvents: 1
+  size: 290
+  description: Synthetic GitHub audit event for the github_audit_ocsf pipeline.
+non_github_drop:
+  sampleName: non_github_drop.json
+  numEvents: 1
+  size: 56
+  description: Synthetic GitHub audit event for the github_audit_ocsf pipeline.
+non_github_passthrough:
+  sampleName: non_github_passthrough.json
+  numEvents: 1
+  size: 79
+  description: Synthetic GitHub audit event for the github_audit_ocsf pipeline.
+raw_json_unparsed:
+  sampleName: raw_json_unparsed.json
+  numEvents: 1
+  size: 374
+  description: Synthetic GitHub audit event for the github_audit_ocsf pipeline.
+repo_create:
+  sampleName: repo_create.json
+  numEvents: 1
+  size: 643
+  description: Synthetic GitHub audit event for the github_audit_ocsf pipeline.
+repo_destroy_no_ip:
+  sampleName: repo_destroy_no_ip.json
+  numEvents: 1
+  size: 391
+  description: Synthetic GitHub audit event for the github_audit_ocsf pipeline.
+unknown_category:
+  sampleName: unknown_category.json
+  numEvents: 1
+  size: 272
+  description: Synthetic GitHub audit event for the github_audit_ocsf pipeline.
+unknown_category_no_object:
+  sampleName: unknown_category_no_object.json
+  numEvents: 1
+  size: 140
+  description: Synthetic GitHub audit event for the github_audit_ocsf pipeline.

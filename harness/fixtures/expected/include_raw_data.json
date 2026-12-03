@@ -1,0 +1,57 @@
+{
+  "sample": "include_raw_data",
+  "variables": {
+    "github_audit_ocsf_include_raw_data": "true"
+  },
+  "expected": [
+    {
+      "class_uid": 3004,
+      "class_name": "Entity Management",
+      "category_uid": 3,
+      "category_name": "Identity & Access Management",
+      "activity_id": 3,
+      "activity_name": "Update",
+      "type_uid": 300403,
+      "type_name": "Entity Management: Update",
+      "severity_id": 1,
+      "severity": "Informational",
+      "status_id": 1,
+      "status": "Success",
+      "time": 1764720000006,
+      "message": "repo.archived by octo-admin",
+      "metadata": {
+        "version": "1.10.0",
+        "product": {
+          "name": "GitHub Audit Log",
+          "vendor_name": "GitHub"
+        },
+        "profiles": [],
+        "log_name": "audit_log",
+        "event_code": "repo.archived",
+        "uid": "doc-raw-data-0007",
+        "original_time": "1764720000006"
+      },
+      "actor": {
+        "user": {
+          "name": "octo-admin",
+          "uid": "1001"
+        }
+      },
+      "observables": [
+        {
+          "name": "actor.user.name",
+          "type_id": 4,
+          "type": "User Name",
+          "value": "octo-admin"
+        }
+      ],
+      "entity": {
+        "name": "example-org/example-repo",
+        "uid": "701",
+        "type": "Repository",
+        "type_id": 99
+      },
+      "raw_data": "{\"@timestamp\":1764720000006,\"_document_id\":\"doc-raw-data-0007\",\"action\":\"repo.archived\",\"actor\":\"octo-admin\",\"actor_id\":1001,\"created_at\":1764720000006,\"operation_type\":\"modify\",\"repo\":\"example-org/example-repo\",\"repo_id\":701}"
+    }
+  ]
+}

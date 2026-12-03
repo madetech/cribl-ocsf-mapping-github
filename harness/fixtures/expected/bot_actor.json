@@ -1,0 +1,56 @@
+{
+  "sample": "bot_actor",
+  "expected": [
+    {
+      "class_uid": 3004,
+      "class_name": "Entity Management",
+      "category_uid": 3,
+      "category_name": "Identity & Access Management",
+      "activity_id": 3,
+      "activity_name": "Update",
+      "type_uid": 300403,
+      "type_name": "Entity Management: Update",
+      "severity_id": 1,
+      "severity": "Informational",
+      "status_id": 1,
+      "status": "Success",
+      "time": 1764720000002,
+      "message": "repo.change_merge_setting by example-bot[bot]",
+      "metadata": {
+        "version": "1.10.0",
+        "product": {
+          "name": "GitHub Audit Log",
+          "vendor_name": "GitHub"
+        },
+        "profiles": [],
+        "log_name": "audit_log",
+        "event_code": "repo.change_merge_setting",
+        "uid": "doc-bot-0003",
+        "original_time": "1764720000002"
+      },
+      "actor": {
+        "user": {
+          "name": "example-bot[bot]",
+          "uid": "2001",
+          "type_id": 4,
+          "type": "Service"
+        },
+        "app_uid": "3001"
+      },
+      "observables": [
+        {
+          "name": "actor.user.name",
+          "type_id": 4,
+          "type": "User Name",
+          "value": "example-bot[bot]"
+        }
+      ],
+      "entity": {
+        "name": "example-org/example-repo",
+        "uid": "701",
+        "type": "Repository",
+        "type_id": 99
+      }
+    }
+  ]
+}

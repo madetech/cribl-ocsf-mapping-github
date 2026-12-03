@@ -1,3 +1,4 @@
+import type { ExpectedOutput, Sample } from '../domain/expected-output.ts';
 import type { OcsfSchema } from '../domain/ocsf/schema.ts';
 
 export interface SchemaSource {
@@ -35,4 +36,12 @@ export interface RouteSummary {
 export interface PackInspector {
   pipelines(): Promise<PipelineSummary[]>;
   routes(): Promise<RouteSummary[]>;
+}
+
+export interface SampleSource {
+  list(): Promise<Sample[]>;
+}
+
+export interface ExpectedOutputSource {
+  list(): Promise<ExpectedOutput[]>;
 }

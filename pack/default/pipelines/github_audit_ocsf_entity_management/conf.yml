@@ -58,5 +58,5 @@ functions:
         - name: activity_name
           value: |-
             activity_id === 99 ? String(__gh.operation_type)
-              : ({ 0: 'Unknown', 1: 'Create', 2: 'Read', 3: 'Update', 4: 'Delete', 5: 'Move', 6: 'Enroll', 7: 'Unenroll', 8: 'Enable', 9: 'Disable', 10: 'Activate', 11: 'Deactivate', 12: 'Suspend', 13: 'Resume' })[activity_id]
+              : ({ '0': 'Unknown', '1': 'Create', '2': 'Read', '3': 'Update', '4': 'Delete', '5': 'Move', '6': 'Enroll', '7': 'Unenroll', '8': 'Enable', '9': 'Disable', '10': 'Activate', '11': 'Deactivate', '12': 'Suspend', '13': 'Resume' })[String(activity_id)]
     description: Sets the activity caption.

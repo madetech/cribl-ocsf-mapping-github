@@ -1,0 +1,13 @@
+[
+  {
+    "@timestamp": 1764720000006,
+    "_document_id": "doc-raw-data-0007",
+    "action": "repo.archived",
+    "actor": "octo-admin",
+    "actor_id": 1001,
+    "created_at": 1764720000006,
+    "operation_type": "modify",
+    "repo": "example-org/example-repo",
+    "repo_id": 701
+  }
+]

@@ -1,0 +1,13 @@
+[
+  {
+    "@timestamp": 1764720000004,
+    "_document_id": "doc-new-0005",
+    "action": "newthing.create",
+    "actor": "octo-admin",
+    "actor_id": 1001,
+    "created_at": 1764720000004,
+    "operation_type": "create",
+    "org": "example-org",
+    "org_id": 601
+  }
+]

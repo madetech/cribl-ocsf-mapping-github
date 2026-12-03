@@ -1,0 +1,53 @@
+{
+  "sample": "raw_json_unparsed",
+  "expected": [
+    {
+      "class_uid": 3004,
+      "class_name": "Entity Management",
+      "category_uid": 3,
+      "category_name": "Identity & Access Management",
+      "activity_id": 2,
+      "activity_name": "Read",
+      "type_uid": 300402,
+      "type_name": "Entity Management: Read",
+      "severity_id": 1,
+      "severity": "Informational",
+      "status_id": 1,
+      "status": "Success",
+      "time": 1764720000003,
+      "message": "repo.access by octo-member",
+      "metadata": {
+        "version": "1.10.0",
+        "product": {
+          "name": "GitHub Audit Log",
+          "vendor_name": "GitHub"
+        },
+        "profiles": [],
+        "log_name": "audit_log",
+        "event_code": "repo.access",
+        "uid": "doc-raw-0004",
+        "original_time": "1764720000003"
+      },
+      "actor": {
+        "user": {
+          "name": "octo-member",
+          "uid": "1002"
+        }
+      },
+      "observables": [
+        {
+          "name": "actor.user.name",
+          "type_id": 4,
+          "type": "User Name",
+          "value": "octo-member"
+        }
+      ],
+      "entity": {
+        "name": "example-org/example-repo",
+        "uid": "701",
+        "type": "Repository",
+        "type_id": 99
+      }
+    }
+  ]
+}

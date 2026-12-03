@@ -1,0 +1,15 @@
+[
+  {
+    "@timestamp": 1764720000002,
+    "_document_id": "doc-bot-0003",
+    "action": "repo.change_merge_setting",
+    "actor": "example-bot[bot]",
+    "actor_id": 2001,
+    "actor_is_bot": true,
+    "oauth_application_id": 3001,
+    "created_at": 1764720000002,
+    "operation_type": "modify",
+    "repo": "example-org/example-repo",
+    "repo_id": 701
+  }
+]
