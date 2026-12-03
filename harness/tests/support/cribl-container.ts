@@ -18,8 +18,17 @@ async function isReady(baseUrl: string): Promise<boolean> {
   });
   if (!login.ok) return false;
   const { token } = (await login.json()) as { token: string };
-  const inputs = await fetch(`${baseUrl}/api/v1/system/inputs`, { headers: { authorization: `Bearer ${token}` } });
-  return inputs.ok;
+  const headers = { authorization: `Bearer ${token}`, 'content-type': 'application/json' };
+  const inputs = await fetch(`${baseUrl}/api/v1/system/inputs`, { headers });
+  if (!inputs.ok) return false;
+  const preview = await fetch(`${baseUrl}/api/v1/preview`, {
+    method: 'POST',
+    headers,
+    body: JSON.stringify({ mode: 'pipe', pipelineId: 'passthru', sampleId: '', events: [{ ready: true }] }),
+  });
+  if (!preview.ok) return false;
+  const { count } = (await preview.json()) as { count?: number };
+  return count === 1;
 }
 
 export async function startCribl(): Promise<RunningCribl> {
