@@ -1,0 +1,6 @@
+[
+  {
+    "_raw": "{\"eventName\":\"ConsoleLogin\",\"host\":\"aws-host\",\"source\":\"aws.signin\"}",
+    "source": "s3://example-other-bucket/x.json.gz"
+  }
+]

@@ -1,0 +1,51 @@
+{
+  "sample": "group_other_activity",
+  "expected": [
+    {
+      "class_uid": 3006,
+      "class_name": "Group Management",
+      "category_uid": 3,
+      "category_name": "Identity & Access Management",
+      "activity_id": 99,
+      "activity_name": "transfer",
+      "type_uid": 300699,
+      "type_name": "Group Management: Other",
+      "severity_id": 1,
+      "severity": "Informational",
+      "status_id": 1,
+      "status": "Success",
+      "time": 1764723000003,
+      "message": "team.add_to_organization by octo-admin",
+      "metadata": {
+        "version": "1.10.0",
+        "product": {
+          "name": "GitHub Audit Log",
+          "vendor_name": "GitHub"
+        },
+        "profiles": [],
+        "log_name": "audit_log",
+        "event_code": "team.add_to_organization",
+        "uid": "doc-team-link",
+        "original_time": "1764723000003"
+      },
+      "actor": {
+        "user": {
+          "name": "octo-admin",
+          "uid": "1001"
+        }
+      },
+      "observables": [
+        {
+          "name": "actor.user.name",
+          "type_id": 4,
+          "type": "User Name",
+          "value": "octo-admin"
+        }
+      ],
+      "group": {
+        "name": "example-org/example-team",
+        "type": "Team"
+      }
+    }
+  ]
+}

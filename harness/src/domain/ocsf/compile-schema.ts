@@ -170,6 +170,8 @@ export function compileSchema(files: RawSchemaFiles): OcsfSchema {
     };
     pinEnum('class_uid', { [String(uid)]: definition.caption ?? '' });
     pinEnum('category_uid', { [String(category.uid)]: category.caption ?? '' });
+    const activities = attributes.get('activity_id')?.enumValues ?? {};
+    pinEnum('type_uid', Object.fromEntries(Object.entries(activities).map(([activity, caption]) => [String(uid * 100 + Number(activity)), `${definition.caption ?? ''}: ${caption}`])));
     classes.set(uid, {
       uid,
       name: definition.name ?? '',

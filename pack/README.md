@@ -24,7 +24,7 @@ The pack has one route, `github_audit_ocsf`, which sends every event to the pipe
 | Destination post-processing | On the destination, set **Post-Processing > Pipeline** to `pack:github-audit-ocsf`. | Use when one destination must always receive OCSF. |
 | QuickConnect | Drag a connection from the source to the destination and select **Pack > github-audit-ocsf**. | |
 
-An event is a GitHub audit event when `action` has the form `category.operation`, `@timestamp` or `created_at` is present, and at least one of `actor`, `org` or `business` is present.
+An event is a GitHub audit event when `action` has the form `category.operation`, `@timestamp` or `created_at` is present, and at least one of `actor`, `org` or `business` is present. When the JSON is still in `_raw`, the pack parses it into an internal field first and changes the event only if it is a GitHub event, so other JSON data passes through unchanged.
 
 ## Variables
 
@@ -50,9 +50,9 @@ The lookup `github_audit_ocsf_actions.csv` maps every category in the GitHub Ent
 | User Management | 3007 | `github_audit_ocsf_user_management` | `public_key.create`, `two_factor_authentication.add_factor`, `user.change_password`, `personal_access_token.create`, `external_identity.provision` |
 | Role Management | 3008 | `github_audit_ocsf_role_management` | `organization_role.create`, `enterprise_role.update`, `role.destroy` |
 
-`activity_id` comes from the lookup. When the lookup row leaves it empty, the class pipeline uses GitHub's `operation_type` (each pipeline's leading comment lists its table). An `activity_id` of `99` (Other) has `activity_name` set to the GitHub `operation_type`.
+`activity_id` comes from the lookup. When the lookup row leaves it empty, the class pipeline uses GitHub's `operation_type` (each pipeline's leading comment lists its table). An `activity_id` of `99` (Other) has `activity_name` set to the GitHub `operation_type`, and `type_name` ends in `Other`, as OCSF defines it.
 
-When a class pipeline cannot fill a required attribute (for example a Group Management event with no team, organization or enterprise), it hands the event to Entity Management, so every output event is valid OCSF.
+When a class pipeline cannot fill a required attribute, it hands the event to Entity Management, so every output event is valid OCSF. Examples: a Group Management event with no team, organization or enterprise; a User Access Management event with no target `user` (the actor granted the access and did not receive it); a User Management event with no `user` outside the self-service categories (`public_key`, `personal_access_token`, `oauth_access`, `two_factor_authentication`, `user_email`). An override `class_uid` that is not one of the six classes also maps to Entity Management.
 
 ### Attributes every event has
 
@@ -66,7 +66,7 @@ When a class pipeline cannot fill a required attribute (for example a Group Mana
 | `metadata.product` | `GitHub Audit Log`, vendor `GitHub` |
 | `actor.user` | `actor`, `actor_id`; `type_id` 4 (Service) for bots and agents |
 | `actor.app_uid` | `oauth_application_id` |
-| `src_endpoint` | `actor_ip` and `actor_location.country_code`, only when GitHub sends them (IP disclosure must be on) |
+| `src_endpoint` | `actor_ip` and `actor_location.country_code`, only when GitHub sends `actor_ip` (IP disclosure must be on). Without `actor_ip`, `actor_location` stays in `unmapped`. |
 | `http_request.user_agent` | `user_agent` |
 | `observables` | the actor name (User Name) and `actor_ip` (IP Address) |
 | `severity_id` | `1` (Informational), unless the lookup row sets it |
@@ -85,7 +85,7 @@ Do not edit `github_audit_ocsf_actions.csv`: an update of the pack replaces it. 
 | `class_uid` | One of 3002, 3004, 3005, 3006, 3007, 3008 |
 | `activity_id` | The class activity. Empty means "from `operation_type`". |
 | `severity_id` | Empty means `1` (Informational) |
-| `entity_type` | Entity Management only: the object type for `entity.type`. `entity.name` then comes from the GitHub `name` field. |
+| `entity_type` | Entity Management only: the object type for `entity.type`. `entity.name` comes from the GitHub `name` field when present, else from the most specific GitHub object; `entity.uid` from `<category>_id` when present. |
 
 The pack resolves each event in this order and stops at the first match: your override for the exact action, your override for the category, the pack row for the exact action, the pack row for the category. No match means Entity Management.
 

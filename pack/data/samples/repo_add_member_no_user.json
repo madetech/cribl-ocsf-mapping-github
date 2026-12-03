@@ -1,0 +1,14 @@
+[
+  {
+    "@timestamp": 1764723000001,
+    "_document_id": "doc-repo-add-member-nouser",
+    "action": "repo.add_member",
+    "actor": "octo-admin",
+    "actor_id": 1001,
+    "created_at": 1764723000001,
+    "operation_type": "create",
+    "repo": "example-org/example-repo",
+    "repo_id": 701,
+    "permission": "write"
+  }
+]

@@ -1,0 +1,12 @@
+[
+  {
+    "@timestamp": 1764723000003,
+    "_document_id": "doc-team-link",
+    "action": "team.add_to_organization",
+    "actor": "octo-admin",
+    "actor_id": 1001,
+    "created_at": 1764723000003,
+    "operation_type": "transfer",
+    "team": "example-org/example-team"
+  }
+]

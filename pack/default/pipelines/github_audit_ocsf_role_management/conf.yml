@@ -28,7 +28,8 @@ functions:
         const roleId = g.organization_role_id != null ? g.organization_role_id : g.enterprise_role_id;
         if (roleName != null || roleId != null) {
           __e.iam_role = roleName != null ? named(roleName, roleId) : { uid: String(roleId) };
-          consume('name', 'organization_role_name', 'enterprise_role_name', 'organization_role_id', 'enterprise_role_id');
+          consume(g.name != null ? 'name' : (g.organization_role_name != null ? 'organization_role_name' : 'enterprise_role_name'));
+          if (roleId != null) consume(g.organization_role_id != null ? 'organization_role_id' : 'enterprise_role_id');
           if (Array.isArray(g.role_permissions)) {
             __e.privileges = g.role_permissions.map(String);
             consume('role_permissions');

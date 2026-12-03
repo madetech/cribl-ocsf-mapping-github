@@ -1,0 +1,13 @@
+[
+  {
+    "@timestamp": "2026-12-03T10:00:00.000Z",
+    "_document_id": "doc-iso",
+    "action": "repo.archived",
+    "actor": "octo-admin",
+    "actor_id": 1001,
+    "created_at": "2026-12-03T10:00:00Z",
+    "operation_type": "modify",
+    "repo": "example-org/example-repo",
+    "repo_id": 701
+  }
+]

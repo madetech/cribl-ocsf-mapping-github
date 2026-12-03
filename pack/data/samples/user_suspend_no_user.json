@@ -1,0 +1,11 @@
+[
+  {
+    "@timestamp": 1764723000002,
+    "_document_id": "doc-user-suspend-nouser",
+    "action": "user.suspend",
+    "actor": "octo-admin",
+    "actor_id": 1001,
+    "created_at": 1764723000002,
+    "operation_type": "modify"
+  }
+]

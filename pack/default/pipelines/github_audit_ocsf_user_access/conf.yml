@@ -7,7 +7,7 @@ functions:
       comment: |-
         OCSF User Access Management (3005). Grants and removals of a user's access to a repository, organization or enterprise.
 
-        user: the GitHub user field, else blocked_user, else the actor.
+        user: the GitHub user field, else blocked_user. With neither, the event goes to Entity Management: the actor is the person who granted access, not the person who received it.
         resources: the repository, else the organization, else the enterprise.
         iam_role: for Assign Role and Remove Role, the role name field, else permission. privileges: otherwise, permission.
         activity_id: from the lookup, else create 1 (Assign Privileges), remove 2 (Revoke Privileges), other 99.
@@ -31,15 +31,16 @@ functions:
         } else if (g.blocked_user != null) {
           __e.user = named(g.blocked_user);
           consume('blocked_user');
-        } else if (g.actor != null) {
-          __e.user = named(g.actor, g.actor_id);
         } else {
           handToEntityManagement();
         }
         if (__e.class_uid === 3005) {
-          if (g.repo != null || g.repository != null) {
-            __e.resources = [named(g.repo != null ? g.repo : g.repository, g.repo_id != null ? g.repo_id : g.repository_id, { type: 'Repository' })];
-            consume('repo', 'repository', 'repo_id', 'repository_id');
+          if (g.repo != null) {
+            __e.resources = [named(g.repo, g.repo_id, { type: 'Repository' })];
+            consume('repo', 'repo_id');
+          } else if (g.repository != null) {
+            __e.resources = [named(g.repository, g.repository_id, { type: 'Repository' })];
+            consume('repository', 'repository_id');
           } else if (g.org != null) {
             __e.resources = [named(g.org, g.org_id, { type: 'Organization' })];
             consume('org', 'org_id');
@@ -52,7 +53,8 @@ functions:
           if (__e.activity_id === 3 || __e.activity_id === 4 || roleName != null) {
             const name = roleName != null ? roleName : g.permission;
             if (name != null) __e.iam_role = named(name, roleId);
-            consume('organization_role_name', 'enterprise_role_name', 'organization_role_id', 'enterprise_role_id', 'permission');
+            consume('organization_role_name', 'enterprise_role_name', 'organization_role_id', 'enterprise_role_id');
+            if (roleName == null && g.permission != null) consume('permission');
           } else if (g.permission != null) {
             __e.privileges = [String(g.permission)];
             consume('permission');

@@ -8,10 +8,20 @@ failed_login:
   numEvents: 1
   size: 402
   description: Synthetic GitHub audit event for the github_audit_ocsf pipeline.
+group_other_activity:
+  sampleName: group_other_activity.json
+  numEvents: 1
+  size: 279
+  description: Synthetic GitHub audit event for the github_audit_ocsf pipeline.
 include_raw_data:
   sampleName: include_raw_data.json
   numEvents: 1
   size: 290
+  description: Synthetic GitHub audit event for the github_audit_ocsf pipeline.
+iso_timestamps:
+  sampleName: iso_timestamps.json
+  numEvents: 1
+  size: 302
   description: Synthetic GitHub audit event for the github_audit_ocsf pipeline.
 non_github_drop:
   sampleName: non_github_drop.json
@@ -22,6 +32,11 @@ non_github_passthrough:
   sampleName: non_github_passthrough.json
   numEvents: 1
   size: 79
+  description: Synthetic GitHub audit event for the github_audit_ocsf pipeline.
+non_github_raw_json:
+  sampleName: non_github_raw_json.json
+  numEvents: 1
+  size: 160
   description: Synthetic GitHub audit event for the github_audit_ocsf pipeline.
 org_remove_member:
   sampleName: org_remove_member.json
@@ -53,6 +68,11 @@ repo_add_member:
   numEvents: 1
   size: 403
   description: Synthetic GitHub audit event for the github_audit_ocsf pipeline.
+repo_add_member_no_user:
+  sampleName: repo_add_member_no_user.json
+  numEvents: 1
+  size: 328
+  description: Synthetic GitHub audit event for the github_audit_ocsf pipeline.
 repo_create:
   sampleName: repo_create.json
   numEvents: 1
@@ -61,7 +81,7 @@ repo_create:
 repo_destroy_no_ip:
   sampleName: repo_destroy_no_ip.json
   numEvents: 1
-  size: 391
+  size: 517
   description: Synthetic GitHub audit event for the github_audit_ocsf pipeline.
 revoke_sso_session:
   sampleName: revoke_sso_session.json
@@ -92,4 +112,9 @@ unknown_category_no_object:
   sampleName: unknown_category_no_object.json
   numEvents: 1
   size: 140
+  description: Synthetic GitHub audit event for the github_audit_ocsf pipeline.
+user_suspend_no_user:
+  sampleName: user_suspend_no_user.json
+  numEvents: 1
+  size: 235
   description: Synthetic GitHub audit event for the github_audit_ocsf pipeline.

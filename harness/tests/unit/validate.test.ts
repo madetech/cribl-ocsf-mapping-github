@@ -104,3 +104,10 @@ test('a required profile attribute is only required when the profile is declared
 test('raw_data must be a string', () => {
   assert.deepEqual(codesAndPaths({ ...validEvent(), raw_data: { a: 1 } }), [['WrongType', 'raw_data']]);
 });
+
+test('type_name must be the class caption and the activity caption, with Other for activity 99', () => {
+  assert.deepEqual(codesAndPaths({ ...validEvent(), type_name: 'Group Management: Add User' }), []);
+  assert.deepEqual(codesAndPaths({ ...validEvent(), type_name: 'Group Management: Remove User' }), [['CaptionMismatch', 'type_name']]);
+  assert.deepEqual(codesAndPaths({ ...validEvent(), activity_id: 99, activity_name: 'transfer', type_uid: 300699, type_name: 'Group Management: transfer' }), [['CaptionMismatch', 'type_name']]);
+  assert.deepEqual(codesAndPaths({ ...validEvent(), activity_id: 99, activity_name: 'transfer', type_uid: 300699, type_name: 'Group Management: Other' }), []);
+});

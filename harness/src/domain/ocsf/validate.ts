@@ -121,5 +121,5 @@ export function validateOcsfEvent(schema: OcsfSchema, event: Fields): OcsfViolat
   };
 
   checkFields(event, classSpec.attributes, classSpec.constraints, '');
-  return violations.filter((v) => !(v.code === 'InvalidEnum' && v.path === 'category_uid'));
+  return violations.filter((v) => !(v.code === 'InvalidEnum' && (v.path === 'category_uid' || v.path === 'type_uid')));
 }

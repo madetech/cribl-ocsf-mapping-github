@@ -1,0 +1,8 @@
+{
+  "sample": "non_github_raw_json",
+  "expected": [
+    {
+      "_raw": "{\"eventName\":\"ConsoleLogin\",\"host\":\"aws-host\",\"source\":\"aws.signin\"}"
+    }
+  ]
+}

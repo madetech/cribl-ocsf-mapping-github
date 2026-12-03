@@ -7,7 +7,7 @@ functions:
       comment: |-
         OCSF User Management (3007). Changes to a user account: SSH keys, emails, blocks.
 
-        user: the GitHub user field, else blocked_user, else the actor (self-service actions such as public_key.create).
+        user: the GitHub user field, else blocked_user, else the actor for self-service categories (public_key, personal_access_token, oauth_access, two_factor_authentication, user_email). Otherwise the event goes to Entity Management.
         activity_id: from the lookup, else create 1, modify 2, remove 3, other 99.
 
   - id: code
@@ -29,7 +29,7 @@ functions:
         } else if (g.blocked_user != null) {
           __e.user = named(g.blocked_user);
           consume('blocked_user');
-        } else if (g.actor != null) {
+        } else if (g.actor != null && ['public_key.*', 'personal_access_token.*', 'oauth_access.*', 'two_factor_authentication.*', 'user_email.*'].includes(__e.__gh_category)) {
           __e.user = named(g.actor, g.actor_id);
         } else {
           handToEntityManagement();

@@ -12,6 +12,11 @@
     "org_id": 601,
     "repo": "example-org/old-repo",
     "repo_id": 702,
-    "visibility": "internal"
+    "visibility": "internal",
+    "actor_location": {
+      "country_code": "GB"
+    },
+    "repository": "example-org/old-repo",
+    "repository_id": 702
   }
 ]
