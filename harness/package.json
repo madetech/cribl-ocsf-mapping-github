@@ -12,7 +12,8 @@
     "test": "node --test \"tests/unit/**/*.test.ts\" \"tests/guards/**/*.test.ts\"",
     "test:integration": "node --test --test-concurrency=1 \"tests/integration/**/*.test.ts\"",
     "test:acceptance": "node --test --test-concurrency=1 \"tests/acceptance/**/*.test.ts\"",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "fetch-inputs": "node src/delivery/fetch-inputs.ts"
   },
   "devDependencies": {
     "@types/node": "26.6.6",

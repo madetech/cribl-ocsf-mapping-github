@@ -1,0 +1,22 @@
+{
+  "ocsfSchema": {
+    "version": "1.10.0",
+    "url": "https://codeload.github.com/ocsf/ocsf-schema/tar.gz/2d209039d9c476ab76e83fb58b6f99374d40a994",
+    "sha256": "5ef0278456d9ed3443e5391efd9661abe5a5a330f532fe32c1c4688a5e734f8d",
+    "dir": "ocsf-schema-1.10.0"
+  },
+  "catalogues": [
+    {
+      "id": "ghec",
+      "url": "https://raw.githubusercontent.com/github/docs/0e595ae0ae9e0746d8db70a67e76d8fe5675febc/src/audit-logs/data/ghec/enterprise.json",
+      "sha256": "fb21e5c32d7da620d3d8f0a5b2fc9dbeb39bf188b3525a635910c5a7ecf513c3",
+      "file": "catalogue-ghec.json"
+    },
+    {
+      "id": "ghes-3.23",
+      "url": "https://raw.githubusercontent.com/github/docs/0e595ae0ae9e0746d8db70a67e76d8fe5675febc/src/audit-logs/data/ghes-3.23/enterprise.json",
+      "sha256": "4d74e4d2d54ac8df1358df6e9998613dd2fb1b960ad919925b2c2f1dbb80cf5f",
+      "file": "catalogue-ghes-3.23.json"
+    }
+  ]
+}
