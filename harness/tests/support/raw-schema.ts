@@ -25,6 +25,23 @@ export function tinyRawSchema(): RawSchemaFiles {
         type: { type: 'string_t' },
         cloud_region: { type: 'string_t' },
         unmapped: { type: 'object' },
+        class_uid: { type: 'integer_t', sibling: 'class_name' },
+        class_name: { type: 'string_t' },
+        category_uid: { type: 'integer_t', sibling: 'category_name' },
+        category_name: { type: 'string_t' },
+        type_uid: { type: 'long_t', sibling: 'type_name' },
+        type_name: { type: 'string_t' },
+        metadata: { type: 'metadata' },
+        profiles: { type: 'string_t', is_array: true },
+        version: { type: 'string_t' },
+        src_endpoint: { type: 'endpoint' },
+        ip: { type: 'ip_t' },
+        hostname: { type: 'string_t' },
+        choice: { type: 'choice' },
+        left: { type: 'string_t' },
+        right: { type: 'string_t' },
+        is_mfa: { type: 'boolean_t' },
+        raw_data: { type: 'string_t' },
       },
     },
     events: {
@@ -33,12 +50,23 @@ export function tinyRawSchema(): RawSchemaFiles {
         attributes: {
           $include: ['profiles/cloud.json'],
           time: { requirement: 'required' },
+          class_uid: { requirement: 'required' },
+          class_name: { requirement: 'optional' },
+          category_uid: { requirement: 'required' },
+          category_name: { requirement: 'optional' },
+          type_uid: { requirement: 'required' },
+          type_name: { requirement: 'optional' },
+          metadata: { requirement: 'required' },
+          raw_data: { requirement: 'optional' },
           activity_id: { requirement: 'required', enum: { '0': { caption: 'Unknown' }, '99': { caption: 'Other' } } },
           activity_name: { requirement: 'optional' },
           unmapped: { requirement: 'optional' },
         },
       },
-      'iam/iam': { name: 'iam', caption: 'IAM', category: 'iam', extends: 'base_event', attributes: { users: { requirement: 'optional' } } },
+      'iam/iam': {
+        name: 'iam', caption: 'IAM', category: 'iam', extends: 'base_event',
+        attributes: { users: { requirement: 'optional' }, src_endpoint: { requirement: 'recommended' }, choice: { requirement: 'optional' }, is_mfa: { requirement: 'optional' } },
+      },
       'iam/group_management': {
         name: 'group_management', caption: 'Group Management', extends: 'iam', uid: 6,
         attributes: {
@@ -49,6 +77,9 @@ export function tinyRawSchema(): RawSchemaFiles {
     },
     objects: {
       _entity: { name: '_entity', attributes: { name: { requirement: 'recommended' }, uid: { requirement: 'recommended' } }, constraints: { at_least_one: ['name', 'uid'] } },
+      metadata: { name: 'metadata', attributes: { version: { requirement: 'required' }, profiles: { requirement: 'optional' } } },
+      endpoint: { name: 'endpoint', attributes: { ip: { requirement: 'recommended' }, hostname: { requirement: 'recommended' } }, constraints: { at_least_one: ['ip', 'hostname'] } },
+      choice: { name: 'choice', attributes: { left: { requirement: 'optional' }, right: { requirement: 'optional' } }, constraints: { just_one: ['left', 'right'] } },
       user: {
         name: 'user', extends: '_entity',
         attributes: { type_id: { requirement: 'recommended', enum: { '4': { caption: 'Service' } } }, type: { requirement: 'optional' } },
@@ -56,7 +87,7 @@ export function tinyRawSchema(): RawSchemaFiles {
       },
     },
     profiles: {
-      cloud: { name: 'cloud', attributes: { cloud_region: { requirement: 'required' } } },
+      cloud: { name: 'cloud', attributes: { cloud_region: { requirement: 'required' }, users: { requirement: 'optional' } } },
     },
   };
 }

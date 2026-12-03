@@ -81,8 +81,7 @@ export function compileSchema(files: RawSchemaFiles): OcsfSchema {
     if (enumValues) spec.enumValues = enumValues;
     const sibling = fromDictionary.sibling ?? inherited?.siblingOf;
     if (sibling) spec.siblingOf = sibling;
-    const owningProfile = profile ?? inherited?.profile;
-    if (owningProfile) spec.profile = owningProfile;
+    if (profile) spec.profile = profile;
     return spec;
   };
 
@@ -154,6 +153,12 @@ export function compileSchema(files: RawSchemaFiles): OcsfSchema {
       if (link.constraints) constraints = toConstraints(link.constraints);
     }
     const uid = category.uid * 1000 + definition.uid;
+    const pinEnum = (name: string, values: Record<string, string>): void => {
+      const spec = attributes.get(name);
+      if (spec) attributes.set(name, { ...spec, enumValues: values });
+    };
+    pinEnum('class_uid', { [String(uid)]: definition.caption ?? '' });
+    pinEnum('category_uid', { [String(category.uid)]: category.caption ?? '' });
     classes.set(uid, {
       uid,
       name: definition.name ?? '',

@@ -13,7 +13,7 @@ test('class uid is category uid times 1000 plus class uid', () => {
 });
 
 test('class attributes merge along extends from base event through the category parent', () => {
-  assert.deepEqual([...(groupManagement?.attributes.keys() ?? [])].sort(), ['activity_id', 'activity_name', 'cloud_region', 'time', 'unmapped', 'user', 'users']);
+  assert.deepEqual([...(groupManagement?.attributes.keys() ?? [])].sort(), ['activity_id', 'activity_name', 'category_name', 'category_uid', 'choice', 'class_name', 'class_uid', 'cloud_region', 'is_mfa', 'metadata', 'raw_data', 'src_endpoint', 'time', 'type_name', 'type_uid', 'unmapped', 'user', 'users']);
   assert.equal(groupManagement?.attributes.get('time')?.requirement, 'required');
   assert.equal(groupManagement?.attributes.get('users')?.requirement, 'optional');
 });
@@ -54,4 +54,13 @@ test('scalar types resolve through type inheritance to a base JSON type', () => 
 
 test('abstract parent classes are not addressable classes', () => {
   assert.deepEqual([...schema.classes.keys()], [3006]);
+});
+
+test('class_uid and category_uid enums hold the class and its category', () => {
+  assert.deepEqual(groupManagement?.attributes.get('class_uid')?.enumValues, { '3006': 'Group Management' });
+  assert.deepEqual(groupManagement?.attributes.get('category_uid')?.enumValues, { '3': 'Identity & Access Management' });
+});
+
+test('an attribute a category defines itself is not tied to the profile that also includes it', () => {
+  assert.equal(groupManagement?.attributes.get('users')?.profile, undefined);
 });
